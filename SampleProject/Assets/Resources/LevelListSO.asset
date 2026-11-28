@@ -16,7 +16,7 @@ MonoBehaviour:
   leftTiers:
   - name: Easy
     levels:
-    - sceneName: LevelAndalucia
+    - sceneName: LevelAndaluciaStart
       startingMoney: 210
   - name: Medium
     levels:
@@ -24,12 +24,12 @@ MonoBehaviour:
       startingMoney: 15
   - name: Hard
     levels:
-    - sceneName: LevelAndalucia
+    - sceneName: LevelAndaluciaLast
       startingMoney: 15
   rightTiers:
   - name: Easy
     levels:
-    - sceneName: LevelMancha
+    - sceneName: LevelManchaStart
       startingMoney: 200
   - name: Medium
     levels:
@@ -37,5 +37,5 @@ MonoBehaviour:
       startingMoney: 15
   - name: Hard
     levels:
-    - sceneName: LevelMancha
+    - sceneName: LevelManchaLast
       startingMoney: 15

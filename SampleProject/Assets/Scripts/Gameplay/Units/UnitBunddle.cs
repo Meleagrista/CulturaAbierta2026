@@ -35,6 +35,10 @@ public class UnitBunddle : MonoBehaviour
     public void SetUp(UnitDataSO data, GridManager gridManager, UnitBehaviour.Team Team, int NumberOfUnits)
     {
         Data = data;
+        // Without these the bundle stays on the default PlayerTeam (so CombatManager finds no enemies
+        // and declares an instant win) and NumberOfUnits stays 0 (division by zero in damage and health).
+        BunddleTeam = Team;
+        this.NumberOfUnits = NumberOfUnits;
 
         unitList = new List<UnitBehaviour>();
         deadUnit = new Queue<UnitBehaviour>();

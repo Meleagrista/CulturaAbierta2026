@@ -341,7 +341,7 @@ public class GridManager : MonoBehaviour
         return result;
     }
 
-    /// <summary>Tile groups (one per spawned unit) after rotating, placed at origin.</summary>
+    /// <summary>Tile groups after rotating, placed at origin.</summary>
     List<List<Vector2Int>> GroupFootprint(UnitDataSO unit, Vector2Int origin, int rotation)
     {
         int turns = RotationFor(unit, rotation);
@@ -362,8 +362,7 @@ public class GridManager : MonoBehaviour
         return groups;
     }
 
-    // Offset that moves the rotated tiles back so the lowest x and y are 0. It is measured on every
-    // tile the unit claims (whole 2x2 blocks), so the blocks never end up below or left of the origin.
+    // Offset that moves the rotated tiles back so the lowest x and y are 0.
     Vector2Int RotationShift(UnitDataSO unit, int turns)
     {
         int minX = int.MaxValue, minY = int.MaxValue;

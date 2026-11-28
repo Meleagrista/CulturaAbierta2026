@@ -17,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Levels/LevelMancha.unity
     guid: e65ce6b08252454418cdd3659dfd0326
+  - enabled: 1
+    path: Assets/Scenes/Levels/LevelAndaluciaStart.unity
+    guid: aa15ae9952e2e154f9be7e229722991a
+  - enabled: 1
+    path: Assets/Scenes/Levels/LevelManchaStart.unity
+    guid: fb5fb5988bfd4e1488e78ea18e9583a8
+  - enabled: 1
+    path: Assets/Scenes/Levels/LevelAndaluciaLast.unity
+    guid: 448eb2e805193cb489506c461a9fa3e9
+  - enabled: 1
+    path: Assets/Scenes/Levels/LevelManchaLast.unity
+    guid: f756441bc91c0ef46a6e5bb98859e22b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
