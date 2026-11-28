@@ -10,9 +10,9 @@ public class UnitBunddle : MonoBehaviour
     public event Action<UnitBehaviour> OnMemberSpawned;
 
 
-    [SerializeField] private int NumberOfUnits = 6;
-    [SerializeField] private UnitBehaviour.Team BunddleTeam;
-    [SerializeField] private UnitDataSO Data;
+    private int NumberOfUnits;
+    private UnitBehaviour.Team BunddleTeam;
+    private UnitDataSO Data;
 
     private List<UnitBehaviour> unitList;
     private Queue<UnitBehaviour> deadUnit;
@@ -32,7 +32,7 @@ public class UnitBunddle : MonoBehaviour
 
     public GridManager gridManager;
 
-    public void SetUp(UnitDataSO data, GridManager gridManager)
+    public void SetUp(UnitDataSO data, GridManager gridManager, UnitBehaviour.Team Team, int NumberOfUnits)
     {
         Data = data;
 

@@ -101,7 +101,7 @@ public class GridManager : MonoBehaviour
                 continue;
             }
 
-            if (!Place(preset.data, preset.origin, 0, preset.rotation))
+            if (!Place(preset.data, preset.origin, UnitBehaviour.Team.EnemyTeam, 0, preset.rotation))
             {
                 Debug.LogWarning($"Could not place '{preset.data.name}' at {preset.origin}.", this);
             }
@@ -131,7 +131,7 @@ public class GridManager : MonoBehaviour
     /// <summary>Player placement: costs the unit's Price.</summary>
     public bool TryBuy(UnitDataSO unit, Vector2Int origin, int rotation = 0)
     {
-        if (isEnemy || !CanAfford(unit) || !Place(unit, origin, unit.Price, rotation))
+        if (isEnemy || !CanAfford(unit) || !Place(unit, origin, UnitBehaviour.Team.PlayerTeam, unit.Price, rotation))
         {
             return false;
         }
@@ -141,7 +141,7 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>Places a bundle without touching money (presets, scripted spawns).</summary>
-    public bool Place(UnitDataSO unit, Vector2Int origin, int paid = 0, int rotation = 0)
+    public bool Place(UnitDataSO unit, Vector2Int origin, UnitBehaviour.Team team, int paid = 0, int rotation = 0)
     {
         if (!CanPlace(unit, origin, rotation))
         {
@@ -152,7 +152,7 @@ public class GridManager : MonoBehaviour
 
         UnitBunddle bundle = unitBunddleObject.GetComponent<UnitBunddle>();
 
-        bundle.SetUp(unit,this);
+        
 
         List<Vector3> unitPositions = new List<Vector3>();
 
@@ -173,8 +173,18 @@ public class GridManager : MonoBehaviour
                 _cells[cell.x, cell.y] = gridUnit;
             }
         }
+        bundle.SetUp(unit, this, team,unitPositions.Count);
 
-        bundle.SpawnUnits(unitPositions);
+        if (unit is CommanderDataSO comanderData)
+        {
+            unitPositions[0] += new Vector3(0.5f, 0, 0.5f);
+            bundle.SpawnUnits(unitPositions);
+        }
+        else
+        {
+            bundle.SpawnUnits(unitPositions);
+        }
+
         placedBunddles.Add(bundle);
         placedUnits.Add(placed);
         return true;
@@ -183,31 +193,17 @@ public class GridManager : MonoBehaviour
     List<List<Vector2Int>> GroupFootprint(UnitDataSO unit, Vector2Int origin)
     {
         var groups = new List<List<Vector2Int>>();
+        groups.Add(new List<Vector2Int>());
 
         if (unit is CommanderDataSO comanderData)
         {
-            foreach (var offset in unit.footprint)
-            {
-                groups.Add(new List<Vector2Int> { origin + offset });
-            }
+            groups.Add(new List<Vector2Int> { origin });
             return groups;
         }
 
         foreach (var offset in unit.footprint)
         {
-            if (offset.x % 2 != 0 || offset.y % 2 != 0)
-            {
-                continue;
-            }
-
-            Vector2Int corner = origin + offset;
-            groups.Add(new List<Vector2Int>
-            {
-                corner,
-                corner + Vector2Int.right,
-                corner + Vector2Int.up,
-                corner + Vector2Int.one,
-            });
+            groups[0].Add(origin + offset);
         }
 
         return groups;
