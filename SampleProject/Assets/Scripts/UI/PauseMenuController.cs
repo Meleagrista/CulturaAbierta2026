@@ -30,12 +30,21 @@ public class PauseMenuController : UIScreen
 
         m_resumeButton.clicked += Resume;
         m_menuButton.clicked += OnMenuClicked;
+
+        UIAudioManager.Instance.RegisterButton(m_resumeButton);
+        UIAudioManager.Instance.RegisterButton(m_menuButton);
     }
 
     private void OnDisable()
     {
         m_resumeButton.clicked -= Resume;
         m_menuButton.clicked -= OnMenuClicked;
+
+        m_resumeButton.clicked -= UIAudioManager.Instance.PlayClick;
+        m_menuButton.clicked -= UIAudioManager.Instance.PlayClick;
+
+        UIAudioManager.Instance.UnregisterButton(m_resumeButton);
+        UIAudioManager.Instance.UnregisterButton(m_menuButton);
     }
 
     private void Start() => Hide();

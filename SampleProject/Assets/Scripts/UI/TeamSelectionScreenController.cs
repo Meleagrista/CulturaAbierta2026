@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,6 +20,9 @@ public class TeamSelectionScreenController : UIScreen
 
         m_leftOptionButton.RegisterCallback<PointerLeaveEvent>(OnPointerLeaveButton);
         m_rightOptionButton.RegisterCallback<PointerLeaveEvent>(OnPointerLeaveButton);
+
+        UIAudioManager.Instance.RegisterButton(m_leftOptionButton);
+        UIAudioManager.Instance.RegisterButton(m_rightOptionButton);
     }
 
     private void OnDisable()
@@ -31,6 +35,9 @@ public class TeamSelectionScreenController : UIScreen
 
         m_leftOptionButton.UnregisterCallback<PointerLeaveEvent>(OnPointerLeaveButton);
         m_rightOptionButton.UnregisterCallback<PointerLeaveEvent>(OnPointerLeaveButton);
+
+        UIAudioManager.Instance.UnregisterButton(m_leftOptionButton);
+        UIAudioManager.Instance.UnregisterButton(m_rightOptionButton);
     }
 
     private void OnPointerEnterButton(PointerEnterEvent evt) => ((VisualElement)evt.currentTarget).BringToFront();

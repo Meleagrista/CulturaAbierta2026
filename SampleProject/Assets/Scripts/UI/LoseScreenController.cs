@@ -21,12 +21,18 @@ public class LoseScreenController : UIScreen
 
         m_retryButton.clicked += OnRetryClicked;
         m_homeButton.clicked += OnHomeClicked;
+
+        UIAudioManager.Instance.RegisterButton(m_retryButton);
+        UIAudioManager.Instance.RegisterButton(m_homeButton);
     }
 
     private void OnDisable()
     {
         m_retryButton.clicked -= OnRetryClicked;
         m_homeButton.clicked -= OnHomeClicked;
+
+        UIAudioManager.Instance.UnregisterButton(m_retryButton);
+        UIAudioManager.Instance.UnregisterButton(m_homeButton);
     }
 
     private void Start()
