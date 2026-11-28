@@ -80,7 +80,17 @@ public class UnitBunddle : MonoBehaviour
 
     private void SpawnUnit(Vector3 position)
     {
-        GameObject unit = Instantiate(UnitPrefab, position, Quaternion.identity,this.transform);
+        Quaternion rotation = Quaternion.identity;
+        if (BunddleTeam == UnitBehaviour.Team.EnemyTeam)
+        {
+            rotation = Quaternion.Euler(0f, -90f, 0f);
+        }
+        else
+        {
+            rotation = Quaternion.Euler(0f, 90f, 0f);
+        }
+
+        GameObject unit = Instantiate(UnitPrefab, position, rotation, this.transform);
         UnitBehaviour unitbehaviour = unit.GetComponent<UnitBehaviour>();
         unitList.Add(unitbehaviour);
 
