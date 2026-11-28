@@ -100,14 +100,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e9beacace75664da8cf148ab0cb350, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
-  cols: 10
+  cols: 8
   rows: 10
   cellSize: 1
-  isEnemy: 0
+  isEnemy: 1
   fallbackStartingMoney: 15
   money: 0
-  presetUnits: []
-  placedUnits: []
+  presetUnits:
+  - data: {fileID: 11400000, guid: 77b97051c86359d4391615a5b1139c15, type: 2}
+    origin: {x: 0, y: 0}
+    rotation: 0
+  placedUnits:
+  - data: {fileID: 0}
+    origin: {x: 0, y: 0}
+    paid: 0
+    rotation: 0
+    units: []
   UnitBundlePrefab: {fileID: 5533588757422548188, guid: 8955d6efff27bb6459d4244b858fe010, type: 3}
 --- !u!114 &5464024077983576935
 MonoBehaviour:
@@ -122,11 +130,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMesh
   grid: {fileID: 3635134685037329479}
-  selectedUnit: {fileID: 11400000, guid: ed389dfcc0423cd4fab236b98e2cf40c, type: 2}
+  selectedUnit: {fileID: 11400000, guid: 77b97051c86359d4391615a5b1139c15, type: 2}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  showGridLines: 1
+  showGridLines: 0
   gridLineColor: {r: 1, g: 1, b: 1, a: 0.35}
   gridMaterial: {fileID: 0}
-  heightOffset: 0.01
+  heightOffset: 0.1
