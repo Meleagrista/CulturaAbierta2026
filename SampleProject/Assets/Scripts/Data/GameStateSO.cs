@@ -1,23 +1,31 @@
 using UnityEngine;
 
 /// <summary>
-/// State of the current run: which side the player picked and which difficulty tier they are on.
+/// State of the current run: the side the player picked, the current tier, the money carried over
+/// and the rounds won and lost. A run is won after RoundsToWin wins and lost after Lives losses.
 /// </summary>
 [CreateAssetMenu(fileName = "GameStateSO", menuName = "Game/Game State")]
 public class GameStateSO : SingletonScriptableObject<GameStateSO>
 {
     [SerializeField] private Side side;
     [SerializeField] private int tier;
-    [SerializeField] private int surplus = 0;
+    [SerializeField] private int surplus;
+    [SerializeField] private int playerWins;
+    [SerializeField] private int enemyWins;
+
+    public const int RoundsToWin = 3;
+    public const int Lives = 3;
 
     public Side Side => side;
     public int Tier => tier;
+    public int PlayerWins => playerWins;
+    public int EnemyWins => enemyWins;
 
     /// <summary>Starts a new run on the given side and returns the first level's scene.</summary>
     public string StartRun(Side newSide)
     {
         side = newSide;
-        tier = 0;
+        ResetRun();
         return LevelListSO.Instance.PickRandom(side, tier)?.sceneName;
     }
 
@@ -38,5 +46,32 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
     public int GetSurplus()
     {
         return surplus;
+    }
+
+    public void RegisterRoundResult(bool playerWon)
+    {
+        if (playerWon)
+        {
+            ++playerWins;
+        }
+        else
+        {
+            ++enemyWins;
+        }
+    }
+
+    public bool IsMatchWon() { return playerWins >= RoundsToWin; }
+
+    public bool IsMatchLost() { return enemyWins >= Lives; }
+
+    public bool IsMatchOver() { return IsMatchWon() || IsMatchLost(); }
+
+    [ContextMenu("Reset run")]
+    private void ResetRun()
+    {
+        tier = 0;
+        surplus = 0;
+        playerWins = 0;
+        enemyWins = 0;
     }
 }
