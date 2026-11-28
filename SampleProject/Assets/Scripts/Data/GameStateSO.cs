@@ -12,6 +12,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
     [SerializeField] private int surplus;
     [SerializeField] private int playerWins;
     [SerializeField] private int enemyWins;
+    [SerializeField] private bool tutorialPending;
 
     public const int RoundsToWin = 3;
     public const int Lives = 3;
@@ -26,6 +27,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
     {
         side = newSide;
         ResetRun();
+        tutorialPending = true;
         return LevelListSO.Instance.PickRandom(side, tier)?.sceneName;
     }
 
@@ -73,5 +75,16 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
         surplus = 0;
         playerWins = 0;
         enemyWins = 0;
+    }
+
+    /// <summary>
+    /// True once per run, on the first tier, right after picking a team in TeamSelection.
+    /// Clears the flag, so Retry and later levels don't show the tutorial again.
+    /// </summary>
+    public bool ConsumeTutorial()
+    {
+        bool show = tutorialPending && tier == 0;
+        tutorialPending = false;
+        return show;
     }
 }

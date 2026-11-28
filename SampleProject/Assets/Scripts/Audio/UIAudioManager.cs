@@ -22,6 +22,10 @@ public class UIAudioManager : MonoBehaviour
 
         Instance = this;
         audioSource = GetComponent<AudioSource>();
+
+        // Spawned once by the Bootstrapper and kept across scenes, so every scene has button sounds.
+        // Copies placed in a scene are destroyed above because this one already exists.
+        DontDestroyOnLoad(gameObject);
     }
 
     public void PlayHover()

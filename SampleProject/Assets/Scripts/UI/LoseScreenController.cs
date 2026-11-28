@@ -5,11 +5,16 @@ using UnityEngine.UIElements;
 
 public class LoseScreenController : UIScreen
 {
-    [Tooltip("One line per difficulty tier: element 0 = first tier, 1 = second, 2 = third.")]
+    [Tooltip("One line per defeat: element 0 = first defeat, 1 = second, ... The last one (no lives left) is the end screen line.")]
     [TextArea(1, 3)]
     [SerializeField] private List<string> messages = new List<string>();
 
+    [Header("End screen (no lives left)")]
+    [Tooltip("Banner shown instead of Derrota when the last life is lost.")]
+    [SerializeField] private Texture2D gameOverBanner;
+
     private Label m_messageLabel;
+    private VisualElement m_banner;
     private Button m_retryButton;
     private Button m_homeButton;
 
@@ -18,6 +23,7 @@ public class LoseScreenController : UIScreen
         m_retryButton = Root.Q<Button>("retry-button");
         m_homeButton = Root.Q<Button>("home-button");
         m_messageLabel = Root.Q<Label>("message-label");
+        m_banner = Root.Q("banner");
 
         m_retryButton.clicked += OnRetryClicked;
         m_homeButton.clicked += OnHomeClicked;
@@ -45,8 +51,34 @@ public class LoseScreenController : UIScreen
 
     private void OnGameLose(Dictionary<string, object> message)
     {
-        SetTierMessage(m_messageLabel, messages);
+        // CombatManager has already registered this defeat (GameStateSO.RegisterRoundResult)
+        // before the lose event, so EnemyWins includes it.
+        int defeats = GameStateSO.Instance.EnemyWins;
+
+        // The line depends on how many lives are gone: 1st defeat = element 0, and so on.
+        if (m_messageLabel != null && messages.Count > 0)
+        {
+            m_messageLabel.text = messages[Mathf.Clamp(defeats - 1, 0, messages.Count - 1)];
+        }
+
+        // No lives left (GameStateSO.Lives defeats): this becomes the end screen.
+        if (GameStateSO.Instance.IsMatchLost())
+        {
+            ShowEndScreen();
+        }
+
         Show();
+    }
+
+    // Game Over banner, no Retry: the only way out is back to the start.
+    private void ShowEndScreen()
+    {
+        if (m_banner != null && gameOverBanner != null)
+        {
+            m_banner.style.backgroundImage = new StyleBackground(gameOverBanner);
+        }
+
+        m_retryButton.style.display = DisplayStyle.None;
     }
 
     // Replays the same level (same tier, same scene).

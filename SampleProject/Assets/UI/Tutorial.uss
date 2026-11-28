@@ -1,0 +1,169 @@
+/* ---------- Tutorial overlay ----------
+   Same bubble and commander as the win/lose screens (WinLoseScreen.uss: .tragantia / .mano-negra).
+   The root gets two classes per step from TutorialController:
+     .tutorial--bubble-top / .tutorial--bubble-bottom
+     .tutorial--commander-left / .tutorial--commander-right
+   The bubble sprite's tail points left, so it is mirrored to point at the commander. */
+
+.tutorial {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* ---------- Bubble ---------- */
+.tutorial-bubble {
+    position: absolute;
+    background-image: url("project://database/Assets/UI/Sprites/BocadilloPNG.png?fileID=2800000&guid=21f91c2442eaeaf4ca08640348c29f63&type=3#BocadilloPNG");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* Bottom: same place as on the win/lose screens. */
+.tutorial--bubble-bottom .tutorial-bubble {
+    left: 23%;
+    bottom: 0;
+    width: 54%;
+    height: 30%;
+}
+
+/* Top: used for the money and the cards, so the HUD stays visible. */
+.tutorial--bubble-top .tutorial-bubble {
+    left: 14%;
+    top: 16%;
+    width: 60%;
+    height: 33%;
+}
+
+/* Top bubble, commander on the right (money and cards steps). */
+.tutorial--bubble-top.tutorial--commander-right .tutorial-bubble {
+    top: 26%;
+}
+
+/* Top bubble, commander on the left (Fight step): lower still, and further right so it isn't
+   squeezed against the commander. Right edge ends at 84%, just left of the Fight button's arrow. */
+.tutorial--bubble-top.tutorial--commander-left .tutorial-bubble {
+    top: 36%;
+    left: 25%;
+}
+
+/* Flip the bubble so the tail points at the commander. The label gets the same flip so its text reads normally. */
+.tutorial--bubble-bottom.tutorial--commander-left .tutorial-bubble,
+.tutorial--bubble-bottom.tutorial--commander-left .tutorial-label {
+    scale: 1 -1;
+}
+
+.tutorial--bubble-bottom.tutorial--commander-right .tutorial-bubble,
+.tutorial--bubble-bottom.tutorial--commander-right .tutorial-label {
+    scale: -1 -1;
+}
+
+.tutorial--bubble-top.tutorial--commander-left .tutorial-bubble,
+.tutorial--bubble-top.tutorial--commander-left .tutorial-label {
+    scale: 1 1;
+}
+
+.tutorial--bubble-top.tutorial--commander-right .tutorial-bubble,
+.tutorial--bubble-top.tutorial--commander-right .tutorial-label {
+    scale: -1 1;
+}
+
+/* Text box inside the bubble body (the tail takes the first ~18% of the sprite). */
+.tutorial-label {
+    position: absolute;
+    left: 24%;
+    width: 68%;
+    top: 18%;
+    height: 64%;
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/DarumadropOne.ttf?fileID=12800000&guid=6f2ddf5eaea5f994ab6f21341080f529&type=3#DarumadropOne");
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-color: rgb(0, 0, 0);
+    -unity-text-outline-width: 3px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+/* ---------- Commander ----------
+   Left side uses .tragantia / .mano-negra exactly as on the win/lose screens.
+   Right side mirrors them. */
+.tutorial--commander-right .tragantia {
+    left: auto;
+    right: -5%;
+    scale: -1 1;
+}
+
+.tutorial--commander-right .mano-negra {
+    left: auto;
+    right: -5%;
+    scale: 1 1;
+}
+
+/* ---------- Arrows (created in code, one per target) ---------- */
+.tutorial-arrow {
+    position: absolute;
+    width: 180px;
+    height: 112px;
+    background-image: url("project://database/Assets/UI/Sprites/FlechaPNG.png?fileID=2800000&guid=76758682c85dc764288a5ca8f4bb8c7c&type=3#FlechaPNG");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* ---------- "Click to continue" ---------- */
+.tutorial-continue {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/DarumadropOne.ttf?fileID=12800000&guid=6f2ddf5eaea5f994ab6f21341080f529&type=3#DarumadropOne");
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    -unity-font-style: bold;
+}
+
+.tutorial--commander-right .tutorial-continue {
+    right: auto;
+    left: 2%;
+}
+
+/* ---------- Owl bubble (Morcho on top) ----------
+   Used by steps with "Owl Bubble" ticked. BocadilloMorchoPNG is taller (1150x553) because of the owl,
+   so the box is taller and the text starts below the owl. It is never flipped vertically (that would
+   turn the owl upside down), only horizontally to point at the commander. */
+.tutorial.tutorial--owl .tutorial-bubble {
+    background-image: url("project://database/Assets/UI/Sprites/BocadilloMorchoPNG.png?fileID=2800000&guid=53211058068826642bf3ca6a50881ab8&type=3#BocadilloMorchoPNG");
+}
+
+/* Raised so the tail (near the bottom of this sprite) points at the commander's mouth.
+   Higher bottom value = bubble and tail go up. */
+.tutorial.tutorial--owl.tutorial--bubble-bottom .tutorial-bubble {
+    left: 25%;
+    bottom: 24%;
+    height: 46%;
+}
+
+.tutorial.tutorial--owl.tutorial--bubble-top .tutorial-bubble {
+    top: 12%;
+    height: 51%;
+}
+
+.tutorial.tutorial--owl.tutorial--commander-left .tutorial-bubble,
+.tutorial.tutorial--owl.tutorial--commander-left .tutorial-label {
+    scale: 1 1;
+}
+
+.tutorial.tutorial--owl.tutorial--commander-right .tutorial-bubble,
+.tutorial.tutorial--owl.tutorial--commander-right .tutorial-label {
+    scale: -1 1;
+}
+
+.tutorial.tutorial--owl .tutorial-label {
+    top: 42%;
+    height: 50%;
+    left: 22%;
+    width: 72%;
+}

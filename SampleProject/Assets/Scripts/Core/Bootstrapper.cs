@@ -8,6 +8,8 @@ public static class Bootstrapper
         // EventManager must exist before GameManager subscribes to it.
         Spawn("Managers/EventManager");
         Spawn("Managers/GameManager");
+        // UI button sounds, used by every screen (kept across scenes, like the managers above).
+        Spawn("Managers/UIAudioManager");
     }
 
     private static void Spawn(string path)

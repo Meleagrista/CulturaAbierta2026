@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/WinLoseScreen.uss?fileID=7433441132597879392&amp;guid=3af08abaa59b8dc4291f8243e6891fbb&amp;type=3#WinLoseScreen"/>
+    <Style src="project://database/Assets/UI/Tutorial.uss?fileID=7433441132597879392&amp;guid=7ed5f498b5984f4382966ba6ef769ea4&amp;type=3#Tutorial"/>
+    <ui:VisualElement name="tutorial" class="tutorial screen overlay tutorial--bubble-bottom tutorial--commander-left">
+        <ui:Image name="commander" class="tragantia" picking-mode="Ignore"/>
+        <ui:VisualElement name="bubble" class="tutorial-bubble" picking-mode="Ignore">
+            <ui:Label name="tutorial-label" text="Este es tu dinero. Con él puedes contratar tropas para tu batallón." class="tutorial-label" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="arrow-layer" class="tutorial" picking-mode="Ignore"/>
+        <ui:Label name="continue-label" text="- Click para continuar -" class="tutorial-continue" picking-mode="Ignore"/>
+    </ui:VisualElement>
+</ui:UXML>

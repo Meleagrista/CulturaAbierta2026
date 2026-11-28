@@ -9,7 +9,8 @@ public class GridMesh : MonoBehaviour
     public LayerMask groundLayer;
 
     [Header("Grid lines")]
-    public bool showGridLines = true;
+    [Tooltip("Draw the grid lines while placing units. Off by default; they are always hidden once the fight starts.")]
+    public bool showGridLines = false;
     public Color gridLineColor = new Color(1f, 1f, 1f, 0.35f);
 
     [Header("Shader visual")]
@@ -61,7 +62,15 @@ public class GridMesh : MonoBehaviour
     {
         _fightStarted = true;
         _hasHit = false;
+
+        // Hide the grid during the fight: the shader quad here, the GL lines in OnRenderObject.
+        if (_gridVisual != null)
+        {
+            _gridVisual.SetActive(false);
+        }
     }
+
+    GameObject _gridVisual;
 
     void OnEnable()
     {
@@ -79,7 +88,7 @@ public class GridMesh : MonoBehaviour
 
     void OnRenderObject()
     {
-        if (grid == null || _mat == null)
+        if (grid == null || _mat == null || _fightStarted)
         {
             return;
         }
@@ -178,7 +187,8 @@ public class GridMesh : MonoBehaviour
         mesh.RecalculateBounds();
 
         var go = new GameObject("GridVisual");
-        go.layer = 0; 
+        _gridVisual = go;
+        go.layer = 0;
         go.transform.SetParent(transform, false);
         go.transform.position = grid.transform.position + Vector3.up * heightOffset;
 
@@ -275,12 +285,12 @@ public class GridMesh : MonoBehaviour
     {
         Vector2 mousePos = Mouse.current.position.ReadValue();
 
-        if (!_fightStarted)
+        if (!_fightStarted && !TutorialController.IsActive)
         {
             HandleRotationInput();
         }
 
-        if (_fightStarted || BattleHUDController.IsPointerOverHUD(mousePos))
+        if (_fightStarted || TutorialController.IsActive || BattleHUDController.IsPointerOverHUD(mousePos))
         {
             _hasHit = false;
             UpdateStates();
@@ -335,10 +345,6 @@ public class GridMesh : MonoBehaviour
         UpdateStates(); 
     }
 
-    // ---------- Rotation ----------
-    // R or the mouse wheel turns the selected unit 90°. Commanders ignore it (GridManager.RotationFor).
-    // The rotation resets to 0 whenever a different unit is selected.
-
     int _rotation;
     UnitDataSO _rotationUnit;
 
@@ -348,7 +354,7 @@ public class GridMesh : MonoBehaviour
     /// <summary>Footprint of the selected unit with the current rotation applied.</summary>
     List<Vector2Int> CurrentFootprint => grid.Footprint(selectedUnit, _rotation);
 
-    /// <summary>Turns the selected unit 90° (clockwise = true). Can be called from a HUD button.</summary>
+    /// <summary>Turns the selected unit 90° (clockwise = true).</summary>
     public void Rotate(bool clockwise = true)
     {
         if (selectedUnit == null || selectedUnit is CommanderDataSO)
