@@ -6,7 +6,7 @@ public class SquadAI : MonoBehaviour
 {
     const float ThinkInterval = 0.25f;
     const float RangeTolerance = 0.5f;   // para que el melee de rango 1 llegue tambien en diagonal
-    const float BaseAgentRadius = 0.4f;  // radio de una unidad normal; lo que pase de esto suma rango (comandante)
+    const float BaseAgentRadius = 0.5f;  // radio de una unidad normal; lo que pase de esto suma rango (comandante)
     const float RepathDistance = 0.3f;   // no repetir SetDestination si el destino apenas se ha movido
 
     UnitBunddle bundle, target;
