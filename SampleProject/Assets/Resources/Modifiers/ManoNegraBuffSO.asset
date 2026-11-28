@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ManoNegraBuffSO
   m_EditorClassIdentifier: Assembly-CSharp::ManoNegraModifierDataSO
   modifierScriptName: ManoNegraBuff
-  ActivationHealthPercentage: 0.4
-  HealthPerSecond: 10
+  ActivationHealthPercentage: 0.6
+  HealthPerSecond: 100
   Duration: 10

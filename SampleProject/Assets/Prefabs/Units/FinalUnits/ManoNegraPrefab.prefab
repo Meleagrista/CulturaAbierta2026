@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3570206479868764801}
   - component: {fileID: 6370311096987721290}
-  - component: {fileID: 1302876010979455549}
   - component: {fileID: -3785479215273446209}
   m_Layer: 0
   m_Name: ManoNegraPrefab
@@ -49,27 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitBehaviour
   timesAttacked: 0
   currentState: 0
---- !u!65 &1302876010979455549
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004113594294099194}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.2750926, y: 1.2049713, z: 0.17541885}
-  m_Center: {x: -0.010042429, y: 0.10248566, z: -0.032740593}
 --- !u!195 &-3785479215273446209
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -79,7 +57,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 1004113594294099194}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 0.5
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -142,6 +120,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8652756706898488092, guid: 2b590b68f15c0ae47a18314ad33a8ba2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8868162192485624004, guid: 2b590b68f15c0ae47a18314ad33a8ba2, type: 3}
+      propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
