@@ -43,7 +43,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: b054cce5741d1844bbdf0c2e81279acd, type: 2}
   m_ParentUI: {fileID: 0}
@@ -66,41 +66,54 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85a24ede9afd497ebf86dbdb59e69c4d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialController
   commanderClass: mano-negra
   steps:
-  - text: "Soy mano negra, y además soy la comandante de este ejército. Vamos a ponernos manos a la obra."
+  - text: "Soy mano negra, y adem\xE1s soy la comandante de este ej\xE9rcito. Vamos
+      a ponernos manos a la obra."
     target: 0
     bubble: 0
     commander: 0
     owlBubble: 0
-  - text: "Este es tu dinero. Con él puedes contratar tropas para tu batallón. Incluso podrías contratarme a mi, pero no recomendaría gastar todo tu dinero en una unidad, por fuerte que sea. Y no te preocupes: el dinero que no gastes se guarda para la siguiente batalla."
+  - text: "Este es tu dinero. Con \xE9l puedes contratar tropas para tu batall\xF3n.
+      Incluso podr\xEDas contratarme a mi, pero no recomendar\xEDa gastar todo tu
+      dinero en una unidad, por fuerte que sea."
     target: 1
     bubble: 1
     commander: 1
     owlBubble: 0
-  - text: "Pulsa una de ellas para elegirla, o prueba a pasar el ratón por encima para comprobar su información."
+  - text: 'Y no te preocupes: el dinero que no gastes se guarda para la siguiente
+      batalla.'
+    target: 1
+    bubble: 1
+    commander: 1
+    owlBubble: 0
+  - text: "Pulsa una de ellas para elegirla, o prueba a pasar el rat\xF3n por encima
+      para comprobar su informaci\xF3n."
     target: 2
     bubble: 1
     commander: 1
     owlBubble: 0
-  - text: "Colócalas aquí con click izquierdo. Pulsa R o usa la rueda para girarlas, y click derecho para quitarlas."
+  - text: "Col\xF3calas aqu\xED con click izquierdo. Pulsa R o usa la rueda para
+      girarlas, y click derecho para quitarlas."
     target: 3
     bubble: 0
     commander: 0
     owlBubble: 0
-  - text: "Por último, este simpático pajarito es un Morcho."
+  - text: "Por \xFAltimo, este simp\xE1tico pajarito es un Morcho."
     target: 0
     bubble: 0
     commander: 0
     owlBubble: 1
-  - text: "Simboliza la muerte, por lo yo tendría cuidado de no atraer 3 de ellos a tu lado de este árbol."
+  - text: "Simboliza la muerte, por lo yo tendr\xEDa cuidado de no atraer 3 de ellos
+      a tu lado de este \xE1rbol."
     target: 0
     bubble: 0
     commander: 0
     owlBubble: 1
-  - text: "Y... Diría que eso es todo. Prepara tus tropas, aclara la voz y cuando estés listo ¡presiona este botón para luchar!"
+  - text: "Y... Dir\xEDa que eso es todo. Prepara tus tropas, aclara la voz y cuando
+      est\xE9s listo \xA1presiona este bot\xF3n para luchar!"
     target: 4
     bubble: 1
     commander: 0

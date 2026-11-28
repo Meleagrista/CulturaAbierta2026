@@ -38,7 +38,7 @@
 
 /* Top bubble, commander on the right (money and cards steps). */
 .tutorial--bubble-top.tutorial--commander-right .tutorial-bubble {
-    top: 26%;
+    top: 30%;
 }
 
 /* Top bubble, commander on the left (Fight step): lower still, and further right so it isn't
@@ -69,13 +69,14 @@
     scale: -1 1;
 }
 
-/* Text box inside the bubble body (the tail takes the first ~18% of the sprite). */
+/* Text box inside the bubble body (the tail takes the first ~18% of the sprite).
+   Keep the position here, not inline in the UXML: inline values would block the owl bubble's own text box. */
 .tutorial-label {
     position: absolute;
     left: 24%;
     width: 68%;
-    top: 18%;
-    height: 64%;
+    top: 24%;
+    height: 58%;
     margin: 0;
     padding: 0;
     -unity-font-definition: url("project://database/Assets/UI/Fonts/DarumadropOne.ttf?fileID=12800000&guid=6f2ddf5eaea5f994ab6f21341080f529&type=3#DarumadropOne");
@@ -97,9 +98,11 @@
     scale: -1 1;
 }
 
+/* Mano Negra's sprite has empty space on one side, so a plain mirror leaves her too far from the edge.
+   Pushed further right than Tragantia on purpose. More negative = further right. */
 .tutorial--commander-right .mano-negra {
     left: auto;
-    right: -5%;
+    right: -14%;
     scale: 1 1;
 }
 
@@ -161,9 +164,10 @@
     scale: -1 1;
 }
 
+/* Text box below the owl. Higher top = text lower in the bubble. */
 .tutorial.tutorial--owl .tutorial-label {
-    top: 42%;
-    height: 50%;
+    top: 50%;
+    height: 42%;
     left: 22%;
     width: 72%;
 }

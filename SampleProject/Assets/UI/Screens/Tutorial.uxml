@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/WinLoseScreen.uss?fileID=7433441132597879392&amp;guid=3af08abaa59b8dc4291f8243e6891fbb&amp;type=3#WinLoseScreen"/>
+    <Style src="project://database/Assets/UI/Tutorial.uss?fileID=7433441132597879392&amp;guid=7ed5f498b5984f4382966ba6ef769ea4&amp;type=3#Tutorial"/>
+    <ui:VisualElement name="tutorial" class="tutorial screen overlay tutorial--bubble-bottom tutorial--commander-left">
+        <ui:Image name="commander" picking-mode="Ignore" class="tragantia"/>
+        <ui:VisualElement name="bubble" picking-mode="Ignore" class="tutorial-bubble" style="background-size: 100% 100%;">
+            <ui:Label name="tutorial-label" text="Este es tu dinero. Con él puedes contratar tropas para tu batallón." picking-mode="Ignore" class="tutorial-label" style="font-size: 32px; -unity-text-align: middle-center; -unity-text-outline-width: 2px; -unity-font-style: bold; letter-spacing: -7px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="arrow-layer" picking-mode="Ignore" class="tutorial"/>
+        <ui:Label name="continue-label" text="- Click para continuar -" picking-mode="Ignore" class="tutorial-continue" style="font-size: 32px; -unity-text-outline-width: 2.5px; letter-spacing: -7px;"/>
+    </ui:VisualElement>
+</ui:UXML>

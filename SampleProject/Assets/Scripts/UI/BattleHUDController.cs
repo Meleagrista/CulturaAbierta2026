@@ -76,6 +76,10 @@ public class BattleHUDController : UIScreen
 
     private void Start()
     {
+        // The HUD goes away once the round is decided, so only the win/lose screen is visible.
+        EventManager.StartListening(Event.GAME_WIN_EVENT, OnRoundEnded);
+        EventManager.StartListening(Event.GAME_LOSE_EVENT, OnRoundEnded);
+
         if (playerGrid == null)
         {
             Debug.LogWarning("No player grid assigned.", this);
@@ -90,6 +94,9 @@ public class BattleHUDController : UIScreen
 
     private void OnDestroy()
     {
+        EventManager.StopListening(Event.GAME_WIN_EVENT, OnRoundEnded);
+        EventManager.StopListening(Event.GAME_LOSE_EVENT, OnRoundEnded);
+
         if (playerGrid != null)
         {
             playerGrid.OnMoneyChanged -= OnMoneyChanged;
@@ -197,6 +204,12 @@ public class BattleHUDController : UIScreen
     }
 
     private void HideTooltip() => SetTooltipVisible(false);
+
+    private void OnRoundEnded(Dictionary<string, object> message)
+    {
+        HideTooltip();
+        Hide();
+    }
 
     private void SetTooltipVisible(bool visible)
     {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GridTiles : MonoBehaviour
@@ -52,8 +53,28 @@ public class GridTiles : MonoBehaviour
     static readonly int FlashID = Shader.PropertyToID("_Flash");
     static readonly int SidesID = Shader.PropertyToID("_Sides");
 
+    void OnDestroy() => EventManager.StopListening(Event.FIGHT_STARTED_EVENT, OnFightStarted);
+
+    // The tiles are only for placing units: hide them all (and stop animating) once the fight starts.
+    void OnFightStarted(Dictionary<string, object> message)
+    {
+        if (_tiles != null)
+        {
+            foreach (var tile in _tiles)
+            {
+                if (tile != null)
+                {
+                    tile.gameObject.SetActive(false);
+                }
+            }
+        }
+        enabled = false;
+    }
+
     void Start()
     {
+        EventManager.StartListening(Event.FIGHT_STARTED_EVENT, OnFightStarted);
+
         int n = grid.cols * grid.rows;
         _tiles = new Transform[n];
         _rends = new Renderer[n];
