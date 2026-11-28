@@ -1442,6 +1442,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6577855709046154598, guid: 8436b4de70a8ce74ebdb3c9e70446382, type: 3}
+      propertyPath: debug
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1567,8 +1571,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: cols
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: rows
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: isEnemy
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: placedUnits.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.size
@@ -1644,7 +1660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6301706420045843387, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: cols
-      value: 10
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6301706420045843387, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: cellSize

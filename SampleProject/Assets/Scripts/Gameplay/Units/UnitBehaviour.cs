@@ -44,10 +44,28 @@ public class UnitBehaviour : MonoBehaviour
     private Vector3 targetPosition;
 
     private UnitBunddle bundle;
+    
+    //Variables for animations
+
+    private Animator animator;
+
+    private const string k_isMoving = "IsWalking";
+    private const string k_isIdle= "IsIdle";
+    private const string k_isAttacking = "Attack";
+
+    private int m_isMovingHash;
+    private int m_isIdleHash;
+    private int m_isAttackingHash;
 
     void Awake()
     {
         agentComponent = GetComponent<NavMeshAgent>();
+
+        animator = GetComponentInChildren<Animator>();
+
+        m_isMovingHash = Animator.StringToHash(k_isMoving);
+        m_isIdleHash = Animator.StringToHash(k_isIdle);
+        m_isAttackingHash = Animator.StringToHash(k_isAttacking);
     }
     void Update()
     {
@@ -100,12 +118,26 @@ public class UnitBehaviour : MonoBehaviour
         if (currentTarget)
         {
             currentTarget.Damage(bundle.GetPercentDamage());
+
+            animator.SetTrigger(m_isAttackingHash);
+            animator.SetBool(m_isMovingHash, false);
+            animator.SetBool(m_isIdleHash, false);
         }
     }
 
     public void SetState(UnitState NewState)
     {
         currentState = NewState;
+        if (NewState == UnitState.Moving)
+        {
+            animator.SetBool(m_isMovingHash, true);
+            animator.SetBool(m_isIdleHash, false);
+        }
+        else if(NewState == UnitState.Idle)
+        {
+            animator.SetBool(m_isIdleHash, true);
+            animator.SetBool(m_isMovingHash, false);
+        }
     }
 
     public void SetTargetPosition(Vector3 NewTargetPosition)
