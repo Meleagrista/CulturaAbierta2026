@@ -83,6 +83,8 @@ public class CombatManager : WinCondition
 
         Time.timeScale = 1f;
 
+        GameStateSO.Instance.RegisterRoundResult(bEnemyDead);
+
         // Puede haber empate, pero se considera como victoria para el jugador.
         if (bEnemyDead)
         {
