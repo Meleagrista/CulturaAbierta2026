@@ -9,30 +9,38 @@ public class BaseCommanderBehaviour : MonoBehaviour
 
     private UnitBunddle bundle;
     private GridManager gridManager;
+    private bool bApplied;
 
     private void Start()
     {
         bundle = GetComponent<UnitBunddle>();
         gridManager = bundle.gridManager;
-
-        CreateModifiers();
     }
 
     private void CreateModifiers()
     {
-        Vector2Int vector = gridManager.WorldToCell(transform.position);
+        if (bApplied) return;
+
+        bApplied = true;
+
+        HashSet<UnitBunddle> targets = new HashSet<UnitBunddle>();
+        Vector2Int origin = gridManager.WorldToCell(transform.position);
+
+        foreach(Vector2Int tile in tilesAffected)
+        {
+            UnitBunddle bundleAt = gridManager.GetAt(origin + tile);
+            if (bundleAt && bundleAt != bundle)
+            {
+                targets.Add(bundleAt);
+            }
+        }
+    
         foreach(ModifierDataSO modifierData in positionModifiers)
         {
-            foreach(Vector2Int vector2 in tilesAffected)
+            foreach(UnitBunddle target in targets)
             {
-                Vector2Int cell = vector + vector2;
-                UnitBunddle bundleat = gridManager.GetAt(cell);
-
-                if (bundleat)
-                {
-                    Modifier modifierComponent = (Modifier)bundleat.gameObject.AddComponent(modifierData.GetModifierType());
-                    modifierComponent.LoadParameters(modifierData);
-                }
+                Modifier modifierComponent = (Modifier)target.gameObject.AddComponent(modifierData.GetModifierType());
+                modifierComponent.LoadParameters(modifierData);
             }
         }
 
@@ -42,4 +50,16 @@ public class BaseCommanderBehaviour : MonoBehaviour
             modifierComponent.LoadParameters(modifierData);
         }
     }
+
+    private void OnEnable()
+    {
+        EventManager.StartListening(Event.FIGHT_STARTED_EVENT, OnFightStarted);
+    }
+
+    private void OnDisable()
+    {
+        EventManager.StopListening(Event.FIGHT_STARTED_EVENT, OnFightStarted);
+    }
+
+    private void OnFightStarted(Dictionary<string, object> data) => CreateModifiers();
 }

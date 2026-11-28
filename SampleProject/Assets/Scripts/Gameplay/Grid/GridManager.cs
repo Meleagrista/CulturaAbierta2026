@@ -278,7 +278,11 @@ public class GridManager : MonoBehaviour
     /// <summary>The whole bundle this tile belongs to.</summary>
     public UnitBunddle GetAt(Vector2Int cell)
     {
+        if (!InBounds(cell)) return null;
+
         var gridUnit = _cells[cell.x, cell.y];
+        if (gridUnit == null) return null;
+
         var placed = gridUnit.owner;
         UnitBunddle placedBundle = null;
         foreach (UnitBunddle bundle in placedBunddles)
