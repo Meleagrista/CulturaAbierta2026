@@ -38,4 +38,4 @@ MonoBehaviour:
   - name: Hard
     levels:
     - sceneName: LevelManchaLast
-      startingMoney: 2000
+      startingMoney: 180
