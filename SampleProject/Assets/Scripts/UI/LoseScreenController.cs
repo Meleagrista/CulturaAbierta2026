@@ -30,6 +30,7 @@ public class LoseScreenController : UIScreen
 
         UIAudioManager.Instance.RegisterButton(m_retryButton);
         UIAudioManager.Instance.RegisterButton(m_homeButton);
+
     }
 
     private void OnDisable()
@@ -39,6 +40,7 @@ public class LoseScreenController : UIScreen
 
         UIAudioManager.Instance.UnregisterButton(m_retryButton);
         UIAudioManager.Instance.UnregisterButton(m_homeButton);
+
     }
 
     private void Start()
@@ -51,6 +53,8 @@ public class LoseScreenController : UIScreen
 
     private void OnGameLose(Dictionary<string, object> message)
     {
+        UIAudioManager.Instance.PlaySFX("DefeatDrum");
+        UIAudioManager.Instance.PlaySFX("DefeatMelody");
         // CombatManager has already registered this defeat (GameStateSO.RegisterRoundResult)
         // before the lose event, so EnemyWins includes it.
         int defeats = GameStateSO.Instance.EnemyWins;

@@ -202,6 +202,11 @@ public class GridManager : MonoBehaviour
 
         bundle.SpawnUnits(unitPositions);
 
+        if (team == UnitBehaviour.Team.PlayerTeam)
+        {
+            UIAudioManager.Instance.PlaySFX("PurchaseUnit");
+        }
+
         placedBunddles.Add(bundle);
         placedUnits.Add(placed);
         return true;
@@ -281,6 +286,7 @@ public class GridManager : MonoBehaviour
         placedBunddles.Remove(placedBundle);
         placedUnits.Remove(placed);
         Destroy(placedBundle.gameObject);
+        UIAudioManager.Instance.PlaySFX("CancelPurchase");
 
         // Refunds what was paid (presets were free, so they give nothing back).
         if (placed.paid > 0)

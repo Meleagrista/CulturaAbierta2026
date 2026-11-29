@@ -142,5 +142,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f948cd7c14da249874f27f255cbefb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIAudioManager
+  sounds:
+  - id: HoverButton
+    clip: {fileID: 8300000, guid: bb079a609d819dd46a219fcc61965c08, type: 3}
+  - id: ClickButton
+    clip: {fileID: 8300000, guid: 41da7cae98405e346b300eedc8387e68, type: 3}
+  - id: PurchaseUnit
+    clip: {fileID: 8300000, guid: a0ef757fb0777874c927aa13afdf3581, type: 3}
+  - id: CancelPurchase
+    clip: {fileID: 8300000, guid: 3fcbb5ba08c55b1489d8c3d4f3efa2b4, type: 3}
+  - id: BattleStart
+    clip: {fileID: 8300000, guid: 17f872c21096b2e42b15d64070d9ea96, type: 3}
+  - id: Victory
+    clip: {fileID: 8300000, guid: 5df3b4b7c81b1e44092e8fdb14a18cb0, type: 3}
+  - id: DefeatMelody
+    clip: {fileID: 8300000, guid: fdbcd181807ad854e8cfeba524c62592, type: 3}
+  - id: DefeatDrum
+    clip: {fileID: 8300000, guid: efe03012f423ecc4da153cc19d55c4e5, type: 3}
+  - id: TributariaPower
+    clip: {fileID: 8300000, guid: 66b6ffade7e7d3e4c99413a81430b77e, type: 3}
+  - id: Tributaria
+    clip: {fileID: 8300000, guid: 66b6ffade7e7d3e4c99413a81430b77e, type: 3}
   buttonHover: {fileID: 8300000, guid: bb079a609d819dd46a219fcc61965c08, type: 3}
   buttonClick: {fileID: 8300000, guid: 41da7cae98405e346b300eedc8387e68, type: 3}

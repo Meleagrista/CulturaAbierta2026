@@ -65,12 +65,17 @@ public class BattleHUDController : UIScreen
         m_fightButton.clicked += OnFightClicked;
         BuildCards();
 
+        UIAudioManager.Instance.RegisterButton(m_fightButton);
+
         s_active.Add(this);
     }
 
     private void OnDisable()
     {
         m_fightButton.clicked -= OnFightClicked;
+
+        UIAudioManager.Instance.UnregisterButton(m_fightButton);
+
         s_active.Remove(this);
     }
 
@@ -212,6 +217,8 @@ public class BattleHUDController : UIScreen
         m_tooltip.style.translate = new Translate(Length.Percent(-tooltipTailX * 100f), 0);
 
         SetTooltipVisible(true);
+
+        UIAudioManager.Instance.PlaySFX("HoverButton");
     }
 
     private void HideTooltip() => SetTooltipVisible(false);
@@ -246,6 +253,8 @@ public class BattleHUDController : UIScreen
         OnMoneyChanged(moneyLeft);
 
         EventManager.TriggerEvent(Event.FIGHT_STARTED_EVENT, null);
+
+        UIAudioManager.Instance.PlaySFX("BattleStart");
     }
 
     private bool IsPointerOver(Vector2 screenPos)
