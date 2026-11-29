@@ -32,6 +32,9 @@ public class UnitBunddle : MonoBehaviour
 
     public GridManager gridManager;
 
+    [SerializeField] private GameObject deathEffectPrefab;
+    [SerializeField] private GameObject spawnEffectPrefab;
+
     public void SetUp(UnitDataSO data, GridManager gridManager, UnitBehaviour.Team Team, int NumberOfUnits)
     {
         Data = data;
@@ -91,6 +94,7 @@ public class UnitBunddle : MonoBehaviour
         }
 
         GameObject unit = Instantiate(UnitPrefab, position, rotation, this.transform);
+        Instantiate(spawnEffectPrefab, position, rotation,unit.transform);
         UnitBehaviour unitbehaviour = unit.GetComponent<UnitBehaviour>();
         unitList.Add(unitbehaviour);
 
@@ -167,7 +171,7 @@ public class UnitBunddle : MonoBehaviour
         deadUnit.Enqueue(maxHitsUnit);
         OnMemberDied?.Invoke(maxHitsUnit);
         maxHitsUnit.gameObject.SetActive(false);
-
+        Instantiate(deathEffectPrefab, maxHitsUnit.transform.position, Quaternion.identity);
     }
 
     private void RespawnUnit(Vector3 position)
