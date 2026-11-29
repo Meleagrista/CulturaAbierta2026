@@ -1,8 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/BattleHUD.uss?fileID=7433441132597879392&amp;guid=daa983b9defa42f598af18e4e2e85564&amp;type=3#BattleHUD"/>
     <ui:VisualElement name="battle-hud" picking-mode="Ignore" class="battle-hud">
-        <ui:VisualElement name="money" picking-mode="Ignore" class="money">
-            <ui:Label name="money-label" text="15" picking-mode="Ignore" class="money-label"/>
+        <ui:VisualElement enabled="true" style="flex-grow: 1; top: 0; width: 100%; height: 15%; position: absolute; flex-direction: row-reverse; justify-content: flex-start; align-items: stretch; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; flex-wrap: nowrap; display: flex;">
+            <ui:Image style="aspect-ratio: 1; height: 100%; background-image: url(&quot;project://database/Assets/UI/Sprites/ClickTrashPNG%201.png?fileID=2800000&amp;guid=f0b59af1792bade4da31099f184636a6&amp;type=3#ClickTrashPNG 1&quot;); margin-top: 0; margin-right: 10px; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; background-size: contain;"/>
+            <ui:Image style="aspect-ratio: 1; background-image: url(&quot;project://database/Assets/UI/Sprites/ClickRotatePNG.png?fileID=2800000&amp;guid=c7cbb79b8372253428fb686998ad6961&amp;type=3#ClickRotatePNG&quot;); -unity-background-scale-mode: stretch-to-fill; height: 100%; width: auto; background-size: contain; flex-grow: 0; margin-top: 0; margin-right: 10px; margin-bottom: 0; margin-left: 0;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="money" picking-mode="Ignore" class="money" style="background-image: url(&quot;project://database/Assets/UI/Sprites/MarcoDineroPNG%201.png?fileID=21300000&amp;guid=9d614bc8b8dfe9f428a3b2890a0fff86&amp;type=3#MarcoDineroPNG 1&quot;);">
+            <ui:Label name="money-label" text="15" picking-mode="Ignore" class="money-label" style="font-size: 90px; left: 35%; top: 15%;"/>
         </ui:VisualElement>
         <ui:VisualElement name="card-row" picking-mode="Ignore" class="card-row"/>
         <ui:Button name="fight-button" text="" class="fight-button"/>
