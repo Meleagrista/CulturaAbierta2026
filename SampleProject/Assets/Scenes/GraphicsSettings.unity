@@ -968,13 +968,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1477525188}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.084186025, y: -0.25783414, z: 0.022557573, w: 0.9622502}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 10, y: -30, z: 0}
 --- !u!114 &1477525191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1156,63 +1156,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   sensitivity: 1
---- !u!1001 &1622371821
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -30.294456
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.50000125
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -13.72
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.000000030908623
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.000000030908623
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
-      propertyPath: m_Name
-      value: SM_Modulo_Teatro_ParedAlta
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cd74366f9e0e29c42acee10fc807db14, type: 3}
 --- !u!1 &1772844200
 GameObject:
   m_ObjectHideFlags: 0
@@ -2837,4 +2780,3 @@ SceneRoots:
   - {fileID: 3552182974983216602}
   - {fileID: 5358763646069908867}
   - {fileID: 9146877041033805798}
-  - {fileID: 1622371821}
