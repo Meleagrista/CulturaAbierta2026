@@ -103,6 +103,10 @@ public class UnitBehaviour : MonoBehaviour
     public void Respawn(Vector3 Position)
     {
         agentComponent.Warp(Position);
+
+        timesAttacked = 0;
+        currentTarget = null;
+        SetState(UnitState.Idle);
     }
 
     public void Damage(float Damage)

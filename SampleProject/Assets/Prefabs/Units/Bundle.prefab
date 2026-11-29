@@ -44,5 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c252bf6ab6452ea47bcfd78e69b61b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitBunddle
-  UnitPrefab: {fileID: 3869189465404126749, guid: 2c9fde0f97282944b8674a59e3c22b57, type: 3}
-  NumberOfUnits: 6
+  gridManager: {fileID: 0}
+  deathEffectPrefab: {fileID: 8361894608820893090, guid: decb951d7520db64fa8c48ff0d55f263, type: 3}
+  spawnEffectPrefab: {fileID: 7697517838703007629, guid: 8a545b9f436e93840945f89e67e17cc9, type: 3}

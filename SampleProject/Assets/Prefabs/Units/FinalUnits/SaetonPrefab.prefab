@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitBehaviour
   timesAttacked: 0
   currentState: 0
-  AttackEffect: {fileID: 0}
+  AttackEffect: {fileID: 5430114046994622175}
   HitEffect: {fileID: 8275347230277032749}
 --- !u!195 &-3785479215273446209
 NavMeshAgent:
@@ -72,6 +72,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!1001 &2327753427707056130
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6395503147633621928}
+    m_Modifications:
+    - target: {fileID: 65674926017879785, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5315407047141817335, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: stopAction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5315407047141817335, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716483226987165405, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: m_Name
+      value: VFX_Attack_Saeton
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335343358803001998, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+--- !u!4 &2627607834057210531 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+  m_PrefabInstance: {fileID: 2327753427707056130}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5430114046994622175 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7716483226987165405, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+  m_PrefabInstance: {fileID: 2327753427707056130}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7558614011010645150
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -197,6 +280,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2885861003325203907, guid: f9c79a2d89f50d84fb7584657104fcd8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7291977139913901166}
+    - targetCorrespondingSourceObject: {fileID: 2885861003325203907, guid: f9c79a2d89f50d84fb7584657104fcd8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2627607834057210531}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9c79a2d89f50d84fb7584657104fcd8, type: 3}
 --- !u!4 &6395503147633621928 stripped

@@ -32,6 +32,9 @@ public class UnitBunddle : MonoBehaviour
 
     public GridManager gridManager;
 
+    [SerializeField] private GameObject deathEffectPrefab;
+    [SerializeField] private GameObject spawnEffectPrefab;
+
     public void SetUp(UnitDataSO data, GridManager gridManager, UnitBehaviour.Team Team, int NumberOfUnits)
     {
         Data = data;
@@ -91,6 +94,7 @@ public class UnitBunddle : MonoBehaviour
         }
 
         GameObject unit = Instantiate(UnitPrefab, position, rotation, this.transform);
+        Instantiate(spawnEffectPrefab, position, rotation,unit.transform);
         UnitBehaviour unitbehaviour = unit.GetComponent<UnitBehaviour>();
         unitList.Add(unitbehaviour);
 
@@ -101,6 +105,8 @@ public class UnitBunddle : MonoBehaviour
 
     public void Hit(float damage)
     {
+        if (currentHealth <= 0) return;
+        
         currentHealth -= (damage * 100) / (100 + Defense);
 
         while (unitsLeft > 0)
@@ -120,12 +126,15 @@ public class UnitBunddle : MonoBehaviour
         if(currentHealth <= 0)
         {
             OnBundleDied?.Invoke(this);
+            Destroy(gameObject);
         }
     }
 
     public void Heal(float healing)
     {
-        currentHealth += healing;
+        if (currentHealth <= 0) return;
+        
+        currentHealth = Mathf.Min(currentHealth + healing, bundleMaxHealth);
 
         while (unitsLeft < NumberOfUnits)
         {
@@ -133,7 +142,7 @@ public class UnitBunddle : MonoBehaviour
 
             if (currentHealth >= bundleMaxHealth * currentPercentage)
             {
-                RespawnUnit(transform.position);
+                RespawnUnit(unitList[0].transform.position);
             }
             else
             {
@@ -162,7 +171,7 @@ public class UnitBunddle : MonoBehaviour
         deadUnit.Enqueue(maxHitsUnit);
         OnMemberDied?.Invoke(maxHitsUnit);
         maxHitsUnit.gameObject.SetActive(false);
-
+        Instantiate(deathEffectPrefab, maxHitsUnit.transform.position, Quaternion.identity);
     }
 
     private void RespawnUnit(Vector3 position)

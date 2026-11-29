@@ -289,6 +289,8 @@ public class GridManager : MonoBehaviour
         UnitBunddle placedBundle = null;
         foreach (UnitBunddle bundle in placedBunddles)
         {
+            if (bundle == null) continue;
+            
             if (placed.origin == WorldToCell(bundle.transform.position))
             {
                 placedBundle = bundle;
