@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07bbf3b77a38f374aaa95fbb36c89615, type: 3}
+  m_Name: BasiliscoEnemySO
+  m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
+  Name: Basilisco
+  Description: Basilisco enemigo
+  MaxHealth: 140
+  Defense: 15
+  AttackDamage: 14
+  AttackRate: 1
+  Range: 5
+  Price: 25
+  MovementSpeed: 1
+  cardSprite: {fileID: 21300000, guid: 6fc649914249a014d9d9083e1f52bfce, type: 3}
+  hoverSprite: {fileID: 21300000, guid: 9c56fbedb6d246646a5adde2a8dffefe, type: 3}
+  formationSprite: {fileID: 21300000, guid: eeb388668dca4874fabef5f269c150a7, type: 3}
+  prefab: {fileID: 1004113594294099194, guid: fab3f70e04f6ee548b73ce5e66416fcf, type: 3}
+  footprint:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
