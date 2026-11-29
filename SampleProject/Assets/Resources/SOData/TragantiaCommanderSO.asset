@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
   Description: "Sab\xEDas que es del pueblo de Jorge?"
-  MaxHealth: 390
+  MaxHealth: 400
   Defense: 25
   AttackDamage: 35
   AttackRate: 1

@@ -21,7 +21,7 @@ MonoBehaviour:
   - name: Medium
     levels:
     - sceneName: LevelAndalucia
-      startingMoney: 15
+      startingMoney: 300
   - name: Hard
     levels:
     - sceneName: LevelAndaluciaLast

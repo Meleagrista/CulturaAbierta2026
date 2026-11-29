@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Mono Careto
   Description: El mono este
-  MaxHealth: 250
+  MaxHealth: 245
   Defense: 20
   AttackDamage: 20
   AttackRate: 1

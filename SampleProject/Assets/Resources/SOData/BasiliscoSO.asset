@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Basilisco
   Description: Basilisco del temu
-  MaxHealth: 280
-  Defense: 10
-  AttackDamage: 24
+  MaxHealth: 240
+  Defense: 15
+  AttackDamage: 25
   AttackRate: 1
-  Range: 5
+  Range: 8
   Price: 25
   MovementSpeed: 1
   cardSprite: {fileID: 21300000, guid: 6fc649914249a014d9d9083e1f52bfce, type: 3}
