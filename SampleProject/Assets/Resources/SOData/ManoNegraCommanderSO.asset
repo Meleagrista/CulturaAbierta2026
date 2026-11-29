@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ManoNegraCommanderSO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: La Mano Negra
-  Description: en que estrella estara el quijote
+  Description: Comandante de castilla la mancha. Coloca tropas delante de ella para
+    que se curen al peder vida.
   MaxHealth: 500
   Defense: 45
   AttackDamage: 25

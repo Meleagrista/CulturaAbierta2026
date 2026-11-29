@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SaetonSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Saeton
-  Description: El saeton es cocodilo mu bonico
+  Description: Unidad a distancia que escupe fuego. Es blandito, pero pega bien duro.
   MaxHealth: 225
   Defense: 15
   AttackDamage: 35
