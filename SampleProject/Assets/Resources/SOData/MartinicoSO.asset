@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Martinico
   Description: enano
-  MaxHealth: 360
-  Defense: 40
-  AttackDamage: 20
+  MaxHealth: 240
+  Defense: 30
+  AttackDamage: 15
   AttackRate: 1
   Range: 1
   Price: 20
