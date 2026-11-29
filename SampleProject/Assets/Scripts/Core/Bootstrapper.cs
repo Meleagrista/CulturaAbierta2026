@@ -10,6 +10,10 @@ public static class Bootstrapper
         Spawn("Managers/GameManager");
         // UI button sounds, used by every screen (kept across scenes, like the managers above).
         Spawn("Managers/UIAudioManager");
+        // Music sounds, used by every screen (kept across scenes, like the managers above).
+        Spawn("Managers/MusicManager");
+        // Combat sounds (attacks, passives), kept across scenes like the managers above.
+        Spawn("Managers/UnitAudioManager");
     }
 
     private static void Spawn(string path)

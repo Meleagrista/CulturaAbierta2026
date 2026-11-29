@@ -217,7 +217,7 @@ public class GridMesh : MonoBehaviour
 
     void UpdateStates()
     {
-        RefreshAbility(); 
+        RefreshAbility();
 
         if (_stateTex == null) return;
 
@@ -302,12 +302,12 @@ public class GridMesh : MonoBehaviour
 
         if (Mouse.current.leftButton.wasPressedThisFrame && selectedUnit != null)
         {
-            
+
             bool couldPlace = grid.CanAfford(selectedUnit) && grid.CanPlace(selectedUnit, _hoverCell, _rotation);
 
             grid.TryBuy(selectedUnit, _hoverCell, _rotation);
 
-            
+
             if (couldPlace && !grid.CanPlace(selectedUnit, _hoverCell, _rotation))
             {
                 int id = _nextId++;
@@ -324,7 +324,7 @@ public class GridMesh : MonoBehaviour
         {
             grid.Remove(_hoverCell);
 
-            
+
             if (_occupied.TryGetValue(_hoverCell, out int removedId))
             {
                 var toRemove = new List<Vector2Int>();
@@ -335,7 +335,7 @@ public class GridMesh : MonoBehaviour
             }
         }
 
-        UpdateStates(); 
+        UpdateStates();
     }
 
     int _rotation;
@@ -355,6 +355,11 @@ public class GridMesh : MonoBehaviour
             return;
         }
         _rotation = (_rotation + (clockwise ? 1 : 3)) % 4;
+
+        if (UIAudioManager.Instance != null)
+        {
+            UIAudioManager.Instance.PlaySFX("RotateUnit");
+        }
     }
 
     void HandleRotationInput()

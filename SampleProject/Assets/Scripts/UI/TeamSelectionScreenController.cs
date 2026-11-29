@@ -15,6 +15,10 @@ public class TeamSelectionScreenController : UIScreen
     [Tooltip("Seconds after the characters arrive before they can be hovered or clicked.")]
     [SerializeField] private float selectableDelaySeconds = 0.4f;
 
+    [Header("Sounds")]
+    [Tooltip("Seconds after the title sound starts before the menu music begins.")]
+    [SerializeField] private float musicDelaySeconds = 2f;
+
     [Header("Exit")]
     [Tooltip("Seconds for everything except the chosen side to fade to black.")]
     [SerializeField] private float exitFadeSeconds = 0.5f;
@@ -163,6 +167,8 @@ public class TeamSelectionScreenController : UIScreen
 
     private void SlideCharactersIn()
     {
+        UIAudioManager.Instance.PlaySFX("MenuSting");
+
         for (int i = 0; i < m_characterSlots.Count; i++)
         {
             bool last = i == m_characterSlots.Count - 1;
@@ -177,6 +183,16 @@ public class TeamSelectionScreenController : UIScreen
 
     private void OnCharactersArrived()
     {
+        // Title sound, then the menu music once it has had time to play.
+        UIAudioManager.Instance.PlaySFX("MenuTitle");
+        UIAnim.After(m_screen, musicDelaySeconds, () =>
+        {
+            if (!m_choosing && MusicManager.Instance != null)
+            {
+                MusicManager.Instance.PlayMenuMusic();
+            }
+        });
+
         foreach (var text in m_texts)
         {
             UIAnim.Fade(text, 0f, 1f, textFadeSeconds);

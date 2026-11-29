@@ -41,6 +41,10 @@ public class UnitDataSO : ScriptableObject
     public GameObject prefab;
     public List<Vector2Int> footprint;
 
+    [Header("Audio")]
+    [Tooltip("One is picked at random each time a creature of this unit attacks.")]
+    public AudioClip[] attackSounds;
+
     /// <summary>Role as shown to the player (Spanish).</summary>
     public string RoleLabel => Role switch
     {

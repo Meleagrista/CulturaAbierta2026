@@ -25,25 +25,28 @@ public class ManoNegraBuff : Modifier
     protected override void ApplyModifier()
     {
         BuffStartTime = Time.time;
+
+        if (UnitAudioManager.Instance != null)
+            UnitAudioManager.Instance.PlayManoNegraHeal();
     }
 
     public void Update()
     {
-        if(BuffStartTime != -1)
+        if (BuffStartTime != -1)
         {
-            if(BuffStartTime + Duration <= Time.time)
+            if (BuffStartTime + Duration <= Time.time)
             {
                 BuffStartTime = -1;
             }
 
-            if(LastHealTime + 1 <= Time.time)
+            if (LastHealTime + 1 <= Time.time)
             {
                 LastHealTime = Time.time;
                 Bunddle.Heal(HealthPerSecond);
             }
         }
 
-        if(!bHasHealed && Bunddle.GetCurrentHealth() / Bunddle.GetMaxHealth() <= ActivationHealthPercentage)
+        if (!bHasHealed && Bunddle.GetCurrentHealth() / Bunddle.GetMaxHealth() <= ActivationHealthPercentage)
         {
             ApplyModifier();
             bHasHealed = true;

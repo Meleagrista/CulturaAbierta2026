@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ManoNegraCommanderSO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: La Mano Negra
-  Role: 2
   Description: Comandante de castilla la mancha. Coloca tropas delante de ella para
     que se curen al peder vida.
+  Role: 2
   MaxHealth: 500
   Defense: 45
   AttackDamage: 25
@@ -32,6 +32,8 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  attackSounds:
+  - {fileID: 8300000, guid: 3f1a27f89fb84f64eb08ed0dc7a8ac15, type: 3}
   abilityArea:
   - {x: 2, y: -1}
   - {x: 2, y: 0}

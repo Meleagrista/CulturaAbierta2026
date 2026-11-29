@@ -24,6 +24,8 @@ public class UIAudioManager : MonoBehaviour
     [SerializeField] private AudioClip buttonClick;
 
     private AudioSource audioSource;
+    // Separate source for sounds played with a custom pitch, so the pitch never affects the other sounds.
+    private AudioSource pitchedSource;
     private Dictionary<string, AudioClip> soundDictionary;
 
     private void Awake()
@@ -36,6 +38,12 @@ public class UIAudioManager : MonoBehaviour
 
         Instance = this;
         audioSource = GetComponent<AudioSource>();
+
+        pitchedSource = gameObject.AddComponent<AudioSource>();
+        pitchedSource.playOnAwake = false;
+        pitchedSource.spatialBlend = 0f;
+        pitchedSource.volume = audioSource.volume;
+        pitchedSource.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
 
         // Spawned once by the Bootstrapper and kept across scenes, so every scene has UI sounds.
         // Copies placed in a scene are destroyed above because this one already exists.
@@ -54,6 +62,18 @@ public class UIAudioManager : MonoBehaviour
     {
         if (soundDictionary.TryGetValue(id, out AudioClip clip))
             audioSource.PlayOneShot(clip);
+        else
+            Debug.LogWarning("Sound not found: " + id);
+    }
+
+    // Same as PlaySFX, but with a pitch: below 1 sounds lower, above 1 sounds higher.
+    public void PlaySFX(string id, float pitch)
+    {
+        if (soundDictionary.TryGetValue(id, out AudioClip clip))
+        {
+            pitchedSource.pitch = pitch;
+            pitchedSource.PlayOneShot(clip);
+        }
         else
             Debug.LogWarning("Sound not found: " + id);
     }
