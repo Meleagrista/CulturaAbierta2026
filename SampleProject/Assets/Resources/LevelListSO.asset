@@ -25,7 +25,7 @@ MonoBehaviour:
   - name: Hard
     levels:
     - sceneName: LevelAndaluciaLast
-      startingMoney: 3000
+      startingMoney: 180
   rightTiers:
   - name: Easy
     levels:
@@ -38,4 +38,4 @@ MonoBehaviour:
   - name: Hard
     levels:
     - sceneName: LevelManchaLast
-      startingMoney: 180
+      startingMoney: 2000

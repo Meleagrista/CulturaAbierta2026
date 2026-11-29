@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: TragantiaBuffSO
   m_EditorClassIdentifier: Assembly-CSharp::TragantiaModifierDataSO
   modifierScriptName: TragantiaBuf
-  HealthStolen: 100
-  DamageStolen: 10
-  HealthToDamageRate: 0.1
+  HealthStolen: 53
+  HealthToDamageRate: 0.8

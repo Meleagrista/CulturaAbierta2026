@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: La Mano Negra
   Description: en que estrella estara el quijote
-  MaxHealth: 800
-  Defense: 60
-  AttackDamage: 30
+  MaxHealth: 500
+  Defense: 40
+  AttackDamage: 20
   AttackRate: 1
   Range: 1
   Price: 60
@@ -36,5 +36,6 @@ MonoBehaviour:
   - {x: -1, y: 1}
   - {x: -1, y: 2}
   abilityColor: {r: 0.88, g: 0.72, b: 0.35, a: 1}
-  positionModifiers: []
+  positionModifiers:
+  - {fileID: 11400000, guid: 10f690f83149c234f8d73c1b82ac37f5, type: 2}
   selfModifiers: []

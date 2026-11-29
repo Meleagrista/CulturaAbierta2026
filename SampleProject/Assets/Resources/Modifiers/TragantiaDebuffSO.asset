@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: TragantiaDebuffSO
   m_EditorClassIdentifier: Assembly-CSharp::TragantiaModifierDataSO
   modifierScriptName: TragantiaDebuff
-  HealthStolen: 100
-  HealthToDamageRate: 0.1
+  HealthStolen: 53
+  HealthToDamageRate: 0.8
