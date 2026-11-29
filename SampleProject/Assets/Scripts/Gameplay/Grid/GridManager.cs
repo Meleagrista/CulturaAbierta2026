@@ -104,7 +104,7 @@ public class GridManager : MonoBehaviour
                 continue;
             }
 
-            if (!Place(preset.data, preset.origin, UnitBehaviour.Team.EnemyTeam, 0, preset.rotation))
+            if (!Place(preset.data, preset.origin, 0, preset.rotation, UnitBehaviour.Team.EnemyTeam))
             {
                 Debug.LogWarning($"Could not place '{preset.data.name}' at {preset.origin}.", this);
             }
@@ -113,9 +113,15 @@ public class GridManager : MonoBehaviour
 
     public bool InBounds(Vector2Int cell) => cell.x >= 0 && cell.x < cols && cell.y >= 0 && cell.y < rows;
 
-    public bool CanPlace(UnitDataSO unit, Vector2Int origin, int rotation = 0)
+    public bool CanPlace(UnitDataSO unit, Vector2Int origin,int rotation = 0, UnitBehaviour.Team team = UnitBehaviour.Team.PlayerTeam)
     {
-        if (unit is CommanderDataSO && HasCommander()) return false;
+        if (unit is CommanderDataSO && HasCommander())
+        {
+            if(team == UnitBehaviour.Team.PlayerTeam)
+            {
+                return false;
+            }
+        }
 
         if (unit == null || unit.footprint == null || unit.footprint.Count == 0)
         {
@@ -136,7 +142,7 @@ public class GridManager : MonoBehaviour
     /// <summary>Player placement: costs the unit's Price.</summary>
     public bool TryBuy(UnitDataSO unit, Vector2Int origin, int rotation = 0)
     {
-        if (isEnemy || !CanAfford(unit) || !Place(unit, origin, UnitBehaviour.Team.PlayerTeam, unit.Price, rotation))
+        if (isEnemy || !CanAfford(unit) || !Place(unit, origin, unit.Price, rotation, UnitBehaviour.Team.PlayerTeam))
         {
             return false;
         }
@@ -146,9 +152,9 @@ public class GridManager : MonoBehaviour
     }
 
     /// <summary>Places a bundle without touching money (presets, scripted spawns).</summary>
-    public bool Place(UnitDataSO unit, Vector2Int origin, UnitBehaviour.Team team, int paid = 0, int rotation = 0)
+    public bool Place(UnitDataSO unit, Vector2Int origin, int paid = 0, int rotation = 0, UnitBehaviour.Team team = UnitBehaviour.Team.PlayerTeam)
     {
-        if (!CanPlace(unit, origin, rotation))
+        if (!CanPlace(unit, origin,rotation,team))
         {
             return false;
         }
