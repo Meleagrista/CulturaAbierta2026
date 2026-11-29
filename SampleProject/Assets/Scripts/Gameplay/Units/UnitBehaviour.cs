@@ -49,6 +49,11 @@ public class UnitBehaviour : MonoBehaviour
 
     private Animator animator;
 
+    //Variables for effects
+
+    public GameObject AttackEffect;
+    public GameObject HitEffect;
+
     private const string k_isMoving = "IsWalking";
     private const string k_isIdle= "IsIdle";
     private const string k_isAttacking = "Attack";
@@ -104,6 +109,7 @@ public class UnitBehaviour : MonoBehaviour
     {
         timesAttacked++;
         bundle.Hit(Damage);
+        HitEffect.GetComponent<ParticleSystem>().Play();
     }
 
     public void SetTarget(UnitBehaviour target)
@@ -122,6 +128,7 @@ public class UnitBehaviour : MonoBehaviour
             animator.SetTrigger(m_isAttackingHash);
             animator.SetBool(m_isMovingHash, false);
             animator.SetBool(m_isIdleHash, false);
+            AttackEffect.GetComponent<ParticleSystem>().Play();
         }
     }
 
