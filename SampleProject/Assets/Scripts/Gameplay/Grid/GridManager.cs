@@ -71,6 +71,9 @@ public class GridManager : MonoBehaviour
 
     [SerializeField] GameObject UnitBundlePrefab;
 
+    public List<Vector2Int> isCommanderPower = new List<Vector2Int>();
+
+
     void Awake()
     {
         _cells = new GridUnit[cols, rows];

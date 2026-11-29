@@ -33,6 +33,7 @@ public class GridMesh : MonoBehaviour
     Dictionary<int, PlacedInfo> _placed = new Dictionary<int, PlacedInfo>();
     Dictionary<Vector2Int, AbilityCell> _ability = new Dictionary<Vector2Int, AbilityCell>();
 
+
     void Start()
     {
         if (grid != null && grid.isEnemy)
@@ -255,17 +256,9 @@ public class GridMesh : MonoBehaviour
     public Vector2Int HoverCell => _hoverCell;
     public bool HoverValid => _hasHit && selectedUnit != null && grid.CanAfford(selectedUnit) && grid.CanPlace(selectedUnit, _hoverCell, _rotation);
 
-    public bool TryGetAbility(Vector2Int c, out Color color, out bool preview)
+    public bool TryGetAbility(Vector2Int c)
     {
-        if (_ability.TryGetValue(c, out var a))
-        {
-            color = a.color;
-            preview = a.preview;
-            return true;
-        }
-        color = default;
-        preview = false;
-        return false;
+        return grid.isCommanderPower.Contains(c);
     }
 
     void RefreshAbility()

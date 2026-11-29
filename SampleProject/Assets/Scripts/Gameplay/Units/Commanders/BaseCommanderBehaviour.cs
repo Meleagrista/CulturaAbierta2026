@@ -15,6 +15,13 @@ public class BaseCommanderBehaviour : MonoBehaviour
     {
         bundle = GetComponent<UnitBunddle>();
         gridManager = bundle.gridManager;
+
+        Vector2Int origin = gridManager.WorldToCell(transform.position);
+
+        foreach (Vector2Int tile in tilesAffected)
+        {
+            gridManager.isCommanderPower.Add(tile + origin);
+        }
     }
 
     private void CreateModifiers()
@@ -41,13 +48,19 @@ public class BaseCommanderBehaviour : MonoBehaviour
             {
                 Modifier modifierComponent = (Modifier)target.gameObject.AddComponent(modifierData.GetModifierType());
                 modifierComponent.LoadParameters(modifierData);
+                
             }
+            
         }
 
         foreach(ModifierDataSO modifierData in selfModifiers)
         {
-            Modifier modifierComponent = (Modifier)gameObject.AddComponent(modifierData.GetModifierType());
-            modifierComponent.LoadParameters(modifierData);
+            foreach (UnitBunddle target in targets)
+            {
+                Modifier modifierComponent = (Modifier)gameObject.AddComponent(modifierData.GetModifierType());
+                modifierComponent.LoadParameters(modifierData);
+            }
+            
         }
     }
 

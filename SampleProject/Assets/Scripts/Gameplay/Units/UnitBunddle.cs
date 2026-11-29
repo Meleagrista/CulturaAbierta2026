@@ -78,7 +78,7 @@ public class UnitBunddle : MonoBehaviour
 
     public void ModifyDamage(float DamageModifier)
     {
-        this.DamageModifier = DamageModifier;
+        this.DamageModifier += DamageModifier;
     }
 
     private void SpawnUnit(Vector3 position)
@@ -126,8 +126,14 @@ public class UnitBunddle : MonoBehaviour
         if(currentHealth <= 0)
         {
             OnBundleDied?.Invoke(this);
-            Destroy(gameObject);
+            Invoke("TryDestroy", 1);
+            
         }
+    }
+
+    private void TryDestroy()
+    {
+        Destroy(gameObject);
     }
 
     public void Heal(float healing)

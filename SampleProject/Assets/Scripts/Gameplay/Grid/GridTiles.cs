@@ -15,6 +15,7 @@ public class GridTiles : MonoBehaviour
     public Color validColor = new Color(0.55f, 0.72f, 0.45f, 1f);
     public Color invalidColor = new Color(0.78f, 0.40f, 0.35f, 1f);
     public Color occupiedColor = new Color(0.38f, 0.58f, 0.68f, 1f);
+    public Color buffColor = new Color(1, 1, 0, 1);
 
     [Header("Altura")]
     public float hoverRise = 0.07f;
@@ -144,9 +145,9 @@ public class GridTiles : MonoBehaviour
                 }
                 _wasOccupied[i] = occ;
                 var cellPos = new Vector2Int(x, z);
-                bool hasAb = gridMesh.TryGetAbility(cellPos, out Color abKeyCol, out bool abKeyPrev);
+                bool hasAb = gridMesh.TryGetAbility(cellPos);
                 _key[i] = gridMesh.IsHoveredCell(cellPos) ? 2
-                        : hasAb ? 3 + Mathf.Abs(abKeyCol.GetHashCode() % 1000)
+                        : hasAb ? 3 + Mathf.Abs(buffColor.GetHashCode() % 1000)
                         : occ ? 1 : 0;
             }
 
@@ -183,11 +184,9 @@ public class GridTiles : MonoBehaviour
                 }
 
                 //Área de habilidad (comandantes): se queda encendida tras soltar
-                if (gridMesh.TryGetAbility(cell, out Color abilityCol, out bool abilityPreview))
+                if (gridMesh.TryGetAbility(cell))
                 {
-                    targetCol = abilityCol;
-                    targetState = abilityPreview ? 0.8f : 0.5f + 0.07f * Mathf.Sin(t * 1.2f + (x + z) * 0.5f);
-                    targetRise = abilityPreview ? abilityRise * 1.5f : abilityRise;
+                    targetCol = buffColor;
                 }
 
                 if (hovered)
