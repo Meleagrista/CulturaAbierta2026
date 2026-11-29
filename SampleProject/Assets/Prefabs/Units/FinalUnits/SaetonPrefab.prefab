@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitBehaviour
   timesAttacked: 0
   currentState: 0
-  AttackEffect: {fileID: 0}
+  AttackEffect: {fileID: 5430114046994622175}
   HitEffect: {fileID: 8275347230277032749}
 --- !u!195 &-3785479215273446209
 NavMeshAgent:
@@ -132,6 +132,11 @@ PrefabInstance:
 --- !u!4 &2627607834057210531 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 304824272498338465, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
+  m_PrefabInstance: {fileID: 2327753427707056130}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5430114046994622175 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7716483226987165405, guid: fd6041d0ded4cf84c90ed72d5debac25, type: 3}
   m_PrefabInstance: {fileID: 2327753427707056130}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7558614011010645150

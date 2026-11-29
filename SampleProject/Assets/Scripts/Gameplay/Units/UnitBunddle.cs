@@ -133,7 +133,7 @@ public class UnitBunddle : MonoBehaviour
 
             if (currentHealth >= bundleMaxHealth * currentPercentage)
             {
-                RespawnUnit(transform.position);
+                RespawnUnit(unitList[0].transform.position);
             }
             else
             {
