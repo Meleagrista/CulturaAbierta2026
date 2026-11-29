@@ -1276,18 +1276,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 160393655095360909, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_Shadows.m_Type
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 160393655095360909, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_ColorTemperature
-      value: 5070
-      objectReference: {fileID: 0}
-    - target: {fileID: 160393655095360909, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_UseColorTemperature
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 624497479712456575, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1332,29 +1320,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rendering
       objectReference: {fileID: 0}
-    - target: {fileID: 7844901663850630120, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8754261
-      objectReference: {fileID: 0}
-    - target: {fileID: 7844901663850630120, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.40821788
-      objectReference: {fileID: 0}
-    - target: {fileID: 7844901663850630120, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.23456968
-      objectReference: {fileID: 0}
-    - target: {fileID: 7844901663850630120, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.10938163
-      objectReference: {fileID: 0}
-    - target: {fileID: 7844901663850630120, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 50
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2528362710617256447, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f718bc9d403cc844ba5db70e610aeb1f, type: 3}
