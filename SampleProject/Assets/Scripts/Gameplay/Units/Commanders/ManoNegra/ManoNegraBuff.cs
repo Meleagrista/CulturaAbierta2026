@@ -10,6 +10,9 @@ public class ManoNegraBuff : Modifier
     private float BuffStartTime = -1;
 
     private float LastHealTime = -1;
+
+    private bool bHasHealed = false;
+
     public override void LoadParameters(ModifierDataSO modifierData)
     {
         ManoNegraModifierDataSO data = (ManoNegraModifierDataSO)modifierData;
@@ -40,9 +43,10 @@ public class ManoNegraBuff : Modifier
             }
         }
 
-        if(Bunddle.GetCurrentHealth() / Bunddle.GetMaxHealth() <= ActivationHealthPercentage)
+        if(!bHasHealed && Bunddle.GetCurrentHealth() / Bunddle.GetMaxHealth() <= ActivationHealthPercentage)
         {
             ApplyModifier();
+            bHasHealed = true;
         }
     }
 }

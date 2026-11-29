@@ -101,6 +101,8 @@ public class UnitBunddle : MonoBehaviour
 
     public void Hit(float damage)
     {
+        if (currentHealth <= 0) return;
+        
         currentHealth -= (damage * 100) / (100 + Defense);
 
         while (unitsLeft > 0)
@@ -120,12 +122,13 @@ public class UnitBunddle : MonoBehaviour
         if(currentHealth <= 0)
         {
             OnBundleDied?.Invoke(this);
+            Destroy(gameObject);
         }
     }
 
     public void Heal(float healing)
     {
-        currentHealth += healing;
+        currentHealth = Mathf.Min(currentHealth + healing, bundleMaxHealth);
 
         while (unitsLeft < NumberOfUnits)
         {
