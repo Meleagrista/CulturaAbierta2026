@@ -266,9 +266,15 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        Destroy(placedBundle.gameObject);
+        if (placedBundle.TryGetComponent<BaseCommanderBehaviour>(out BaseCommanderBehaviour comander))
+        {
+            isCommanderPower.Clear();
+        }
+
+
         placedBunddles.Remove(placedBundle);
         placedUnits.Remove(placed);
+        Destroy(placedBundle.gameObject);
 
         // Refunds what was paid (presets were free, so they give nothing back).
         if (placed.paid > 0)
