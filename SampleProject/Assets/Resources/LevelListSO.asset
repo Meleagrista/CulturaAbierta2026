@@ -17,7 +17,7 @@ MonoBehaviour:
   - name: Easy
     levels:
     - sceneName: LevelAndaluciaStart
-      startingMoney: 1000000
+      startingMoney: 65
   - name: Medium
     levels:
     - sceneName: LevelAndalucia
@@ -30,11 +30,11 @@ MonoBehaviour:
   - name: Easy
     levels:
     - sceneName: LevelManchaStart
-      startingMoney: 200
+      startingMoney: 65
   - name: Medium
     levels:
     - sceneName: LevelMancha
-      startingMoney: 15
+      startingMoney: 120
   - name: Hard
     levels:
     - sceneName: LevelManchaLast

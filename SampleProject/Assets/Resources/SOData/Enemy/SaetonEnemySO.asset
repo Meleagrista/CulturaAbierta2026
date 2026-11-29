@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Saeton
   Description: El saeton es cocodilo mu bonico
-  MaxHealth: 125
-  Defense: 10
+  MaxHealth: 120
+  Defense: 9
   AttackDamage: 15
   AttackRate: 1
   Range: 4

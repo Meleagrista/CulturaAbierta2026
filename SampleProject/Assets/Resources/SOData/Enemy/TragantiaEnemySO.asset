@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
   Description: "Sab\xEDas que es del pueblo de Jorge?"
-  MaxHealth: 400
-  Defense: 25
-  AttackDamage: 35
+  MaxHealth: 550
+  Defense: 40
+  AttackDamage: 45
   AttackRate: 1
-  Range: 3
+  Range: 5
   Price: 60
   MovementSpeed: 1
   cardSprite: {fileID: 21300000, guid: 027b75f94443a354f82ca1b6c1da5566, type: 3}
@@ -31,12 +31,12 @@ MonoBehaviour:
   - {x: 1, y: 1}
   - {x: 0, y: 1}
   abilityArea:
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
+  - {x: -1, y: -1}
+  - {x: 2, y: -1}
+  - {x: -1, y: 2}
+  - {x: 2, y: 2}
   abilityColor: {r: 0.88, g: 0.72, b: 0.35, a: 1}
   positionModifiers:
-  - {fileID: 11400000, guid: b0004a463cd209344be75d98e40aa22d, type: 2}
+  - {fileID: 11400000, guid: 95c061b13abfe0f4f9c6d2ea9aa5bd01, type: 2}
   selfModifiers:
-  - {fileID: 11400000, guid: aad06d3403648464e95eef403476910b, type: 2}
+  - {fileID: 11400000, guid: 6e91bdd82eb7ca143853e8ec773aa2d7, type: 2}
