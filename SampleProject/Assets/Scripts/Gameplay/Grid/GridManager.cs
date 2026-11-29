@@ -112,6 +112,8 @@ public class GridManager : MonoBehaviour
 
     public bool CanPlace(UnitDataSO unit, Vector2Int origin, int rotation = 0)
     {
+        if (unit is CommanderDataSO && HasCommander()) return false;
+
         if (unit == null || unit.footprint == null || unit.footprint.Count == 0)
         {
             return false;
@@ -160,9 +162,23 @@ public class GridManager : MonoBehaviour
 
         foreach (var cells in GroupFootprint(unit, origin, rotation))
         {
-            foreach(Vector2Int cell in cells)
+            if (unit is CommanderDataSO)
             {
-                unitPositions.Add(CellCenterToWorld(cell));
+                // Un solo integrante, en el centro de sus casillas
+                Vector3 center = Vector3.zero;
+                foreach (Vector2Int cell in cells)
+                {
+                    center += CellCenterToWorld(cell);
+                }
+                unitPositions.Add(center / cells.Count);
+            }
+            else
+            {
+                // Un integrante por casilla
+                foreach (Vector2Int cell in cells)
+                {
+                    unitPositions.Add(CellCenterToWorld(cell));
+                }
             }
 
             var gridUnit = new GridUnit { owner = placed, cells = cells };
@@ -175,15 +191,7 @@ public class GridManager : MonoBehaviour
         }
         bundle.SetUp(unit, this, team,unitPositions.Count);
 
-        if (unit is CommanderDataSO comanderData)
-        {
-            unitPositions[0] += new Vector3(0.5f, 0, 0.5f);
-            bundle.SpawnUnits(unitPositions);
-        }
-        else
-        {
-            bundle.SpawnUnits(unitPositions);
-        }
+        bundle.SpawnUnits(unitPositions);
 
         placedBunddles.Add(bundle);
         placedUnits.Add(placed);
@@ -192,21 +200,15 @@ public class GridManager : MonoBehaviour
 
     List<List<Vector2Int>> GroupFootprint(UnitDataSO unit, Vector2Int origin)
     {
-        var groups = new List<List<Vector2Int>>();
-        groups.Add(new List<Vector2Int>());
-
-        if (unit is CommanderDataSO comanderData)
-        {
-            groups.Add(new List<Vector2Int> { origin });
-            return groups;
-        }
-
+        var cells = new List<Vector2Int>();
+        
         foreach (var offset in unit.footprint)
         {
-            groups[0].Add(origin + offset);
+            cells.Add(origin + offset);
         }
 
-        return groups;
+        return new List<List<Vector2Int>> { cells };
+
     }
 
     GameObject SpawnInstance(UnitDataSO unit, List<Vector2Int> cells)
@@ -394,5 +396,15 @@ public class GridManager : MonoBehaviour
             cell = new Vector2Int(cell.y, -cell.x);
         }
         return cell;
+    }
+
+    public bool HasCommander()
+    {
+        foreach(GridBundle unit in placedUnits)
+        {
+            if (unit.data is CommanderDataSO) return true;
+        }
+
+        return false;
     }
 }

@@ -8,6 +8,7 @@ public class SquadAI : MonoBehaviour
     const float RangeTolerance = 0.5f;   // para que el melee de rango 1 llegue tambien en diagonal
     const float BaseAgentRadius = 0.5f;  // radio de una unidad normal; lo que pase de esto suma rango (comandante)
     const float RepathDistance = 0.3f;   // no repetir SetDestination si el destino apenas se ha movido
+    const float TurnSpeed = 540f;        // grados por segundo al girar hacia el objetivo
 
     UnitBunddle bundle, target;
     List<UnitBunddle> enemyBundles;
@@ -39,6 +40,8 @@ public class SquadAI : MonoBehaviour
     void Update()
     {
         if (enemyBundles == null) return;
+
+        RotateAttackers();
 
         // Si alguien estaba pegando a un integrante que acaba de morir, pensar ya y no esperar al siguiente turno
         if (SomeTargetDied())
@@ -178,14 +181,6 @@ public class SquadAI : MonoBehaviour
             agent.velocity = Vector3.zero;
         }
 
-        // El agente parado no rota solo: mirar al enemigo a mano
-        Vector3 direction = enemy.transform.position - member.transform.position;
-        direction.y = 0f;
-        if (direction.sqrMagnitude > 0.0001f)
-        {
-            member.transform.rotation = Quaternion.LookRotation(direction);
-        }
-
         member.SetTarget(enemy);
         member.SetState(UnitBehaviour.UnitState.Attacking);
 
@@ -252,6 +247,25 @@ public class SquadAI : MonoBehaviour
     float GetAttackRange(UnitBehaviour attacker, UnitBehaviour defender)
     {
         return attacker.GetRange() + RangeTolerance + SizeBonus(attacker) + SizeBonus(defender);
+    }
+
+    void RotateAttackers()
+    {
+        foreach (KeyValuePair<UnitBehaviour, Order> pair in orders)
+        {
+            UnitBehaviour member = pair.Key;
+            UnitBehaviour enemy = pair.Value.enemy;
+            if (pair.Value.bAttacking && IsUnitAlive(enemy) && IsUnitAlive(member))
+            {
+                Vector3 direction = enemy.transform.position - member.transform.position;
+                direction.y = 0f;
+                if (direction.sqrMagnitude > 0.0001f)
+                {
+                    Quaternion look = Quaternion.LookRotation(direction);
+                    member.transform.rotation = Quaternion.RotateTowards(member.transform.rotation, look, TurnSpeed * Time.deltaTime);
+                }
+            }
+        }
     }
 
     // Las unidades grandes (comandante 2x2) llevan un agente mas ancho: su tamano extra cuenta como alcance

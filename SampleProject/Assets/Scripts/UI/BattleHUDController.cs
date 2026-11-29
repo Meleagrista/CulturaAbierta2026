@@ -154,6 +154,11 @@ public class BattleHUDController : UIScreen
             return;
         }
 
+        if (m_cards.TryGetValue(unit, out VisualElement card) && card.ClassListContains("unit-card--disabled"))
+        {
+            return;
+        }
+
         // Clicking the selected card again deselects it.
         Select(m_selected == unit ? null : unit);
     }
@@ -175,11 +180,17 @@ public class BattleHUDController : UIScreen
 
     private void OnMoneyChanged(int money)
     {
+        m_fightButton.SetEnabled(!m_fightStarted && playerGrid.PlacedUnits.Count > 0);
+
         m_moneyLabel.text = money.ToString();
 
         foreach (var pair in m_cards)
         {
-            pair.Value.EnableInClassList("unit-card--disabled", m_fightStarted || pair.Key.Price > money);
+            pair.Value.EnableInClassList("unit-card--disabled", 
+                m_fightStarted || 
+                pair.Key.Price > money || 
+                (pair.Key is CommanderDataSO && playerGrid.HasCommander())
+                );
         }
     }
 
@@ -219,7 +230,7 @@ public class BattleHUDController : UIScreen
 
     private void OnFightClicked()
     {
-        if (m_fightStarted)
+        if (m_fightStarted || playerGrid.PlacedUnits.Count == 0)
         {
             return;
         }
