@@ -10,6 +10,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
     [SerializeField] private Side side;
     [SerializeField] private int tier;
     [SerializeField] private int surplus;
+    [SerializeField] private int pendingSurplus;
     [SerializeField] private int playerWins;
     [SerializeField] private int enemyWins;
     [SerializeField] private bool tutorialPending;
@@ -42,7 +43,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
 
     public void SetSurplus(int excess)
     {
-        surplus = excess;
+        pendingSurplus = excess;
     }
 
     public int GetSurplus()
@@ -55,6 +56,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
         if (playerWon)
         {
             ++playerWins;
+            surplus = pendingSurplus;
         }
         else
         {
@@ -75,6 +77,7 @@ public class GameStateSO : SingletonScriptableObject<GameStateSO>
         surplus = 0;
         playerWins = 0;
         enemyWins = 0;
+        pendingSurplus = 0;
     }
 
     /// <summary>

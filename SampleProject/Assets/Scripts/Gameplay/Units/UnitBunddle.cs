@@ -128,6 +128,8 @@ public class UnitBunddle : MonoBehaviour
 
     public void Heal(float healing)
     {
+        if (currentHealth <= 0) return;
+        
         currentHealth = Mathf.Min(currentHealth + healing, bundleMaxHealth);
 
         while (unitsLeft < NumberOfUnits)
