@@ -3,19 +3,19 @@
     <ui:VisualElement name="card" class="unit-card">
         <ui:VisualElement picking-mode="Ignore" class="unit-card__price">
             <ui:Label name="price-label" text="3" picking-mode="Ignore" class="unit-card__price-label"/>
-            <ui:VisualElement picking-mode="Ignore" class="icon icon--coin"/>
+            <ui:VisualElement picking-mode="Ignore" class="icon icon--coin" style="background-image: url(&quot;project://database/Assets/UI/Sprites/MonedaPNG%201.png?fileID=21300000&amp;guid=17459808802f1b14f8d32e9eb3e3948f&amp;type=3#MonedaPNG 1&quot;);"/>
         </ui:VisualElement>
         <ui:VisualElement picking-mode="Ignore" class="unit-card__stats">
             <ui:VisualElement picking-mode="Ignore" class="unit-card__stat">
-                <ui:VisualElement picking-mode="Ignore" class="icon icon--attack"/>
+                <ui:VisualElement picking-mode="Ignore" class="icon icon--attack" style="background-image: url(&quot;project://database/Assets/UI/Sprites/EspadaPNG%201.png?fileID=21300000&amp;guid=e9f81e865c62ac146bc8050c0141ef68&amp;type=3#EspadaPNG 1&quot;);"/>
                 <ui:Label name="attack-label" text="10" picking-mode="Ignore" class="unit-card__stat-label"/>
             </ui:VisualElement>
             <ui:VisualElement picking-mode="Ignore" class="unit-card__stat">
-                <ui:VisualElement picking-mode="Ignore" class="icon icon--defense"/>
+                <ui:VisualElement picking-mode="Ignore" class="icon icon--defense" style="background-image: url(&quot;project://database/Assets/UI/Sprites/EscudoPNG%201.png?fileID=21300000&amp;guid=aafb4fe80876e8b4fb37f66948eaf110&amp;type=3#EscudoPNG 1&quot;);"/>
                 <ui:Label name="defense-label" text="10" picking-mode="Ignore" class="unit-card__stat-label"/>
             </ui:VisualElement>
             <ui:VisualElement picking-mode="Ignore" class="unit-card__stat">
-                <ui:VisualElement picking-mode="Ignore" class="icon icon--health"/>
+                <ui:VisualElement picking-mode="Ignore" class="icon icon--health" style="-unity-background-image-tint-color: rgb(255, 255, 255);"/>
                 <ui:Label name="health-label" text="167" picking-mode="Ignore" class="unit-card__stat-label"/>
             </ui:VisualElement>
         </ui:VisualElement>

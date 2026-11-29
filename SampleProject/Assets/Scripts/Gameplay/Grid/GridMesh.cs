@@ -11,6 +11,8 @@ public class GridMesh : MonoBehaviour
     [Header("Grid lines")]
     [Tooltip("Draw the grid lines while placing units. Off by default; they are always hidden once the fight starts.")]
     public bool showGridLines = false;
+    [Tooltip("Old flat green/red squares under the selected unit, drawn with GL. Off by default: GridTiles already shows the hover, and GL drawing ends up offset in Web (WebGL) builds, which looks like a second grid.")]
+    public bool drawHoverPreview = false;
     public Color gridLineColor = new Color(1f, 1f, 1f, 0.35f);
 
     [Header("Shader visual")]
@@ -102,7 +104,7 @@ public class GridMesh : MonoBehaviour
             DrawGridLines();
         }
 
-        if (_hasHit && selectedUnit != null)
+        if (drawHoverPreview && _hasHit && selectedUnit != null)
         {
             DrawHoverPreview();
         }
