@@ -13,6 +13,22 @@ public class LoseScreenController : UIScreen
     [Tooltip("Banner shown instead of Derrota when the last life is lost.")]
     [SerializeField] private Texture2D gameOverBanner;
 
+    [Header("Animation")]
+    [Tooltip("Seconds for the screen to darken.")]
+    [SerializeField] private float darkenSeconds = 0.4f;
+    [Tooltip("Seconds for the banner to appear.")]
+    [SerializeField] private float bannerSeconds = 0.4f;
+    [Tooltip("Seconds for the commander to slide in.")]
+    [SerializeField] private float slideSeconds = 0.5f;
+    [Tooltip("Seconds for the bubble to fade in.")]
+    [SerializeField] private float bubbleFadeSeconds = 0.3f;
+    [Tooltip("Typing speed of the text. Clicking shows it all.")]
+    [SerializeField] private float charactersPerSecond = 40f;
+    [Tooltip("Seconds for the buttons to appear once the text has finished.")]
+    [SerializeField] private float buttonsFadeSeconds = 0.3f;
+
+    private EndScreenSequence m_sequence;
+
     private Label m_messageLabel;
     private VisualElement m_banner;
     private Button m_retryButton;
@@ -45,6 +61,7 @@ public class LoseScreenController : UIScreen
 
     private void Start()
     {
+        m_sequence = CreateSequence();
         Hide();
         EventManager.StartListening(Event.GAME_LOSE_EVENT, OnGameLose);
     }
@@ -71,8 +88,17 @@ public class LoseScreenController : UIScreen
             ShowEndScreen();
         }
 
+        // Darken, banner, commander + typed line, then the buttons.
         Show();
+        m_sequence.Play(m_messageLabel != null ? m_messageLabel.text : "");
     }
+
+    private EndScreenSequence CreateSequence() => new EndScreenSequence(Root, slideSeconds, bubbleFadeSeconds, charactersPerSecond)
+    {
+        darkenSeconds = darkenSeconds,
+        bannerSeconds = bannerSeconds,
+        buttonsFadeSeconds = buttonsFadeSeconds,
+    };
 
     // Game Over banner, no Retry: the only way out is back to the start.
     private void ShowEndScreen()

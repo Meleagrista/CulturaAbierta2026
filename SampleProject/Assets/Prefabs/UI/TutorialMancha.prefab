@@ -121,3 +121,8 @@ MonoBehaviour:
   alwaysShow: 0
   arrowGap: 15
   arrowFanHeight: 350
+  inputDelaySeconds: 0.5
+  overlayFadeSeconds: 0.3
+  slideSeconds: 0.5
+  bubbleFadeSeconds: 0.3
+  charactersPerSecond: 40

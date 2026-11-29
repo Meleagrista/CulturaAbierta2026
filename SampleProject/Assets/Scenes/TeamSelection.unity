@@ -149,6 +149,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 448a4cea3b6fc5d4e9765d786307aa08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleMenuController
+  startDelaySeconds: 0.2
+  slideSeconds: 2
+  textFadeSeconds: 2
+  selectableDelaySeconds: 0.5
+  exitFadeSeconds: 1
+  chosenExtraSeconds: 0.2
 --- !u!114 &725841757
 MonoBehaviour:
   m_ObjectHideFlags: 0

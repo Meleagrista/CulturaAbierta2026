@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MonoCaretoSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Mono Careto
+  Role: 0
   Description: 'Unidad de corto alcance que se dedica a pinchar con el palo a los
     foraneos. '
   MaxHealth: 245

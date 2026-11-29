@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MartinicoEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Martinico
+  Role: 0
   Description: enano
   MaxHealth: 200
   Defense: 26

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TragantiaCommanderSO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
+  Role: 2
   Description: Comandante del ejercito Andaluz. Come unidades ubicadas en sus esquinas
     para potenciar su ataque.
   MaxHealth: 400

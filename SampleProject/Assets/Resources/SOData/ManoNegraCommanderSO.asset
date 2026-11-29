@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ManoNegraCommanderSO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: La Mano Negra
+  Role: 2
   Description: Comandante de castilla la mancha. Coloca tropas delante de ella para
     que se curen al peder vida.
   MaxHealth: 500

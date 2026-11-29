@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SaetonSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Saeton
+  Role: 1
   Description: Unidad a distancia que escupe fuego. Es blandito, pero pega bien duro.
   MaxHealth: 225
   Defense: 15

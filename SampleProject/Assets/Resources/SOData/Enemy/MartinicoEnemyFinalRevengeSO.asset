@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MartinicoEnemyFinalRevengeSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Martinico
+  Role: 0
   Description: enano
   MaxHealth: 213
   Defense: 26

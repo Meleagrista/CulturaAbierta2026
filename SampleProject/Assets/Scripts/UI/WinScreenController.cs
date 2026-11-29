@@ -8,6 +8,22 @@ public class WinScreenController : UIScreen
     [TextArea(1, 3)]
     [SerializeField] private List<string> messages = new List<string>();
 
+    [Header("Animation")]
+    [Tooltip("Seconds for the screen to darken.")]
+    [SerializeField] private float darkenSeconds = 0.4f;
+    [Tooltip("Seconds for the banner to appear.")]
+    [SerializeField] private float bannerSeconds = 0.4f;
+    [Tooltip("Seconds for the commander to slide in.")]
+    [SerializeField] private float slideSeconds = 0.5f;
+    [Tooltip("Seconds for the bubble to fade in.")]
+    [SerializeField] private float bubbleFadeSeconds = 0.3f;
+    [Tooltip("Typing speed of the text. Clicking shows it all.")]
+    [SerializeField] private float charactersPerSecond = 40f;
+    [Tooltip("Seconds for the buttons to appear once the text has finished.")]
+    [SerializeField] private float buttonsFadeSeconds = 0.3f;
+
+    private EndScreenSequence m_sequence;
+
     private Button m_nextButton;
     private Button m_homeButton;
     private Label m_messageLabel;
@@ -36,6 +52,7 @@ public class WinScreenController : UIScreen
 
     private void Start()
     {
+        m_sequence = CreateSequence();
         Hide();
         EventManager.StartListening(Event.GAME_WIN_EVENT, OnGameWin);
     }
@@ -45,9 +62,20 @@ public class WinScreenController : UIScreen
     private void OnGameWin(Dictionary<string, object> message)
     {
         SetTierMessage(m_messageLabel, messages);
+        string line = m_messageLabel.text;
+
+        // Darken, banner, commander + typed line, then the buttons.
         Show();
         UIAudioManager.Instance.PlaySFX("Victory");
+        m_sequence.Play(line);
     }
+
+    private EndScreenSequence CreateSequence() => new EndScreenSequence(Root, slideSeconds, bubbleFadeSeconds, charactersPerSecond)
+    {
+        darkenSeconds = darkenSeconds,
+        bannerSeconds = bannerSeconds,
+        buttonsFadeSeconds = buttonsFadeSeconds,
+    };
 
     // Random level from the next tier (back to the start if there is none).
     // The WinLast screens hide this button in their UXML.

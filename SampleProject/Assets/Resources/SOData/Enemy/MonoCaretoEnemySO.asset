@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MonoCaretoEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Mono Careto
+  Role: 0
   Description: El mono este
   MaxHealth: 180
   Defense: 10

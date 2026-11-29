@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TragantiaEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
+  Role: 2
   Description: "Sab\xEDas que es del pueblo de Jorge?"
   MaxHealth: 550
   Defense: 40

@@ -9,7 +9,10 @@
         <ui:VisualElement name="tooltip" picking-mode="Ignore" enabled="true" class="tooltip" style="display: none; visibility: hidden;">
             <ui:VisualElement picking-mode="Ignore" class="tooltip__text">
                 <ui:Label name="tooltip-name" text="Name" picking-mode="Ignore" class="tooltip__name"/>
-                <ui:VisualElement name="tooltip-formation" picking-mode="Ignore" class="tooltip__formation"/>
+                <ui:VisualElement name="tooltip-formation-row" picking-mode="Ignore" class="tooltip__formation-row">
+                    <ui:VisualElement name="tooltip-formation" picking-mode="Ignore" class="tooltip__formation"/>
+                    <ui:Label name="tooltip-role" text="Cuerpo a cuerpo" picking-mode="Ignore" class="tooltip__role"/>
+                </ui:VisualElement>
                 <ui:Label name="tooltip-description" text="Description" picking-mode="Ignore" class="tooltip__description"/>
             </ui:VisualElement>
         </ui:VisualElement>

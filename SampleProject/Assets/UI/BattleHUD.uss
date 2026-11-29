@@ -220,3 +220,21 @@
     background-position-y: center;
     aspect-ratio: 1;
 }
+
+/* Formation icon with the unit's role (Cuerpo a cuerpo / A distancia / Comandante) to its right. */
+.tooltip__formation-row {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    height: 20%;
+}
+
+.tooltip__formation-row .tooltip__formation {
+    height: 100%;
+}
+
+.tooltip__role {
+    font-size: 38px;
+    margin-left: 12px;
+    -unity-font-style: bold;
+}

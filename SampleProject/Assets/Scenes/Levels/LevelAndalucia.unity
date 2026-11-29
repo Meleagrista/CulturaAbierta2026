@@ -350,7 +350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6577855709046154598, guid: 8436b4de70a8ce74ebdb3c9e70446382, type: 3}
       propertyPath: debug
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6577855709046154598, guid: 8436b4de70a8ce74ebdb3c9e70446382, type: 3}
       propertyPath: debugTimeScale

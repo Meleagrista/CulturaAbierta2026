@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ManoNegraEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: La Mano Negra
+  Role: 2
   Description: en que estrella estara el quijote
   MaxHealth: 500
   Defense: 40

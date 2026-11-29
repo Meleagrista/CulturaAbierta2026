@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SaetonEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Saeton
+  Role: 1
   Description: El saeton es cocodilo mu bonico
   MaxHealth: 120
   Defense: 9

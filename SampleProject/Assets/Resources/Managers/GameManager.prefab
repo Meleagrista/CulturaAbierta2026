@@ -44,3 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93c5b26e28b5f6c4d91eddbbe1c84571, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  fadePanelSettings: {fileID: 11400000, guid: b054cce5741d1844bbdf0c2e81279acd, type: 2}
+  fadeOutSeconds: 1
+  fadeInSeconds: 1

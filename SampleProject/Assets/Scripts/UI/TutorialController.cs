@@ -62,6 +62,18 @@ public class TutorialController : UIScreen
     [Tooltip("How far above the targets the arrows fan out from. Lower = more spread.")]
     [SerializeField] private float arrowFanHeight = 350f;
 
+    [Header("Animation")]
+    [Tooltip("Seconds after the level appears before the tutorial shows up. Meanwhile the tutorial is invisible but the HUD and grid already can't be used.")]
+    [SerializeField] private float inputDelaySeconds = 0.5f;
+    [Tooltip("Seconds for the dark overlay to fade in at the start and out at the end.")]
+    [SerializeField] private float overlayFadeSeconds = 0.3f;
+    [Tooltip("Seconds for the commander to slide in or out.")]
+    [SerializeField] private float slideSeconds = 0.5f;
+    [Tooltip("Seconds for the bubble to fade in or out.")]
+    [SerializeField] private float bubbleFadeSeconds = 0.3f;
+    [Tooltip("Typing speed of the text.")]
+    [SerializeField] private float charactersPerSecond = 40f;
+
     private static readonly string[] s_commanderClasses = { "tragantia", "mano-negra" };
 
     private VisualElement m_root;
@@ -73,6 +85,10 @@ public class TutorialController : UIScreen
     private GridManager m_playerGrid;
 
     private int m_step = -1;
+
+    private DialogPresenter m_dialog;
+    private bool m_busy;          // animating: clicks are ignored
+    private bool m_arrowsShown;   // arrows only appear once the line has finished typing
 
     private void OnEnable()
     {
@@ -109,9 +125,24 @@ public class TutorialController : UIScreen
 
         FindSceneReferences();
 
+        m_dialog = new DialogPresenter(m_commander, Root.Q("bubble"), m_label)
+        {
+            slideSeconds = slideSeconds,
+            fadeSeconds = bubbleFadeSeconds,
+            charactersPerSecond = charactersPerSecond,
+        };
+
+        // During the delay the tutorial is invisible (opacity 0) but already blocks the HUD and grid
+        // (IsActive, and the transparent overlay still catches clicks). Then the overlay fades in
+        // and the first step slides in.
         IsActive = true;
+        m_busy = true;
         Show();
-        ShowStep(0);
+        ApplyLayout(steps[0]);
+        m_dialog.HideNow(steps[0].commander == CommanderSide.Right);
+        m_root.style.opacity = 0f;
+        UIAnim.After(m_root, inputDelaySeconds,
+            () => UIAnim.Fade(m_root, 0f, 1f, overlayFadeSeconds, () => EnterStep(0)));
     }
 
     // The HUD and the player grid are found in the scene, so the prefab needs no wiring.
@@ -133,36 +164,102 @@ public class TutorialController : UIScreen
         }
     }
 
-    private void OnClicked(ClickEvent evt) => ShowStep(m_step + 1);
-
-    private void ShowStep(int index)
+    // Click while typing: show the whole line. Click after: next line.
+    private void OnClicked(ClickEvent evt)
     {
+        if (m_busy || m_dialog == null)
+        {
+            return;
+        }
+
+        if (m_dialog.IsTyping)
+        {
+            m_dialog.Skip();
+            return;
+        }
+
+        GoToStep(m_step + 1);
+    }
+
+    private void GoToStep(int index)
+    {
+        HideArrows();
+
         if (index >= steps.Count)
         {
             Finish();
             return;
         }
 
+        // Same bubble position and commander side: just type the new line in place.
+        if (SameLayout(steps[m_step], steps[index]))
+        {
+            m_step = index;
+            TypeCurrentStep();
+            return;
+        }
+
+        // Different place: bubble fades out, commander slides out, then both come back at the new place.
+        m_busy = true;
+        m_dialog.SlideOut(() => EnterStep(index));
+    }
+
+    // Moves the (hidden) bubble and commander to the step's place, then slides them in and types the line.
+    private void EnterStep(int index)
+    {
         m_step = index;
         Step step = steps[index];
+        bool onRight = step.commander == CommanderSide.Right;
 
-        m_label.text = step.text;
+        ApplyLayout(step);
+        m_dialog.HideNow(onRight);
+        m_busy = true;
+        m_dialog.SlideIn(onRight, () =>
+        {
+            m_busy = false;
+            TypeCurrentStep();
+        });
+    }
 
+    private void TypeCurrentStep()
+    {
+        m_dialog.Type(steps[m_step].text, () =>
+        {
+            m_arrowsShown = true;
+            // Wait one frame so the HUD has its final layout before measuring it.
+            m_root.schedule.Execute(PlaceArrows);
+        });
+    }
+
+    private void ApplyLayout(Step step)
+    {
         m_root.EnableInClassList("tutorial--bubble-top", step.bubble == BubblePosition.Top);
         m_root.EnableInClassList("tutorial--bubble-bottom", step.bubble == BubblePosition.Bottom);
         m_root.EnableInClassList("tutorial--commander-left", step.commander == CommanderSide.Left);
         m_root.EnableInClassList("tutorial--commander-right", step.commander == CommanderSide.Right);
         m_root.EnableInClassList("tutorial--owl", step.owlBubble);
-
-        // Wait one frame so the HUD has its final layout before measuring it.
-        m_root.schedule.Execute(PlaceArrows);
     }
 
+    private static bool SameLayout(Step a, Step b)
+    {
+        return a.bubble == b.bubble && a.commander == b.commander && a.owlBubble == b.owlBubble;
+    }
+
+    // Bubble fades, commander slides out, then the whole overlay fades and the HUD is back.
     private void Finish()
     {
+        m_busy = true;
+        m_dialog.SlideOut(() => UIAnim.Fade(m_root, 1f, 0f, overlayFadeSeconds, () =>
+        {
+            IsActive = false;
+            Hide();
+        }));
+    }
+
+    private void HideArrows()
+    {
+        m_arrowsShown = false;
         m_arrowLayer.Clear();
-        IsActive = false;
-        Hide();
     }
 
     private void OnGeometryChanged(GeometryChangedEvent evt)
@@ -176,7 +273,7 @@ public class TutorialController : UIScreen
     private void PlaceArrows()
     {
         m_arrowLayer.Clear();
-        if (m_step < 0 || m_step >= steps.Count)
+        if (!m_arrowsShown || m_step < 0 || m_step >= steps.Count)
         {
             return;
         }

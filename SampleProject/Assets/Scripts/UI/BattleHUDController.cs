@@ -33,6 +33,7 @@ public class BattleHUDController : UIScreen
     private Label m_tooltipName;
     private Label m_tooltipDescription;
     private VisualElement m_tooltipFormation;
+    private Label m_tooltipRole;
 
     private readonly Dictionary<UnitDataSO, VisualElement> m_cards = new Dictionary<UnitDataSO, VisualElement>();
     private UnitDataSO m_selected;
@@ -61,6 +62,7 @@ public class BattleHUDController : UIScreen
         m_tooltipName =         Root.Q<Label>("tooltip-name");
         m_tooltipDescription =  Root.Q<Label>("tooltip-description");
         m_tooltipFormation =    Root.Q("tooltip-formation");
+        m_tooltipRole = Root.Q<Label>("tooltip-role");
 
         m_fightButton.clicked += OnFightClicked;
         BuildCards();
@@ -130,7 +132,14 @@ public class BattleHUDController : UIScreen
             FillCard(card, unit);
 
             card.RegisterCallback<ClickEvent>(_ => OnCardClicked(unit));
-            card.RegisterCallback<PointerEnterEvent>(_ => ShowTooltip(unit, card));
+            card.RegisterCallback<PointerEnterEvent>(_ =>
+            {
+                // No info bubble over the card that is already selected.
+                if (m_selected != unit)
+                {
+                    ShowTooltip(unit, card);
+                }
+            });
             card.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
 
             m_cardRow.Add(card);
@@ -166,6 +175,9 @@ public class BattleHUDController : UIScreen
 
         // Clicking the selected card again deselects it.
         Select(m_selected == unit ? null : unit);
+
+        // Selecting (or deselecting) a card closes its info bubble; it shows again on the next hover.
+        HideTooltip();
     }
 
     private void Select(UnitDataSO unit)
@@ -209,6 +221,10 @@ public class BattleHUDController : UIScreen
         m_tooltipName.text = unit.Name;
         m_tooltipDescription.text = unit.Description;
         m_tooltipFormation.style.backgroundImage = unit.formationSprite != null ? new StyleBackground(unit.formationSprite) : new StyleBackground(StyleKeyword.None);
+        if (m_tooltipRole != null)
+        {
+            m_tooltipRole.text = unit.RoleLabel;
+        }
 
         Rect cardRect = m_hud.WorldToLocal(card.worldBound);
         m_tooltip.style.top = StyleKeyword.Auto;

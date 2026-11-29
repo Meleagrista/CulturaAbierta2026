@@ -1,6 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum UnitRole
+{
+    Melee,
+    Ranged,
+    Commander
+}
+
 [CreateAssetMenu(fileName = "UnitData", menuName = "Game Data/ Unit Data")]
 public class UnitDataSO : ScriptableObject
 {
@@ -8,6 +15,9 @@ public class UnitDataSO : ScriptableObject
 
     public string Name;
     public string Description;
+
+    [Tooltip("Shown in the hover bubble next to the formation.")]
+    public UnitRole Role;
 
     public float MaxHealth;
     public float Defense;
@@ -30,4 +40,12 @@ public class UnitDataSO : ScriptableObject
 
     public GameObject prefab;
     public List<Vector2Int> footprint;
+
+    /// <summary>Role as shown to the player (Spanish).</summary>
+    public string RoleLabel => Role switch
+    {
+        UnitRole.Ranged => "A distancia",
+        UnitRole.Commander => "Comandante",
+        _ => "Cuerpo a cuerpo",
+    };
 }
