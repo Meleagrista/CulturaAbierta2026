@@ -187,6 +187,8 @@ public class GridTiles : MonoBehaviour
                 if (gridMesh.TryGetAbility(cell))
                 {
                     targetCol = buffColor;
+                    targetState = Mathf.Max(targetState, 0.5f + 0.07f * Mathf.Sin(t * 1.2f + (x + z) * 0.5f));
+                    targetRise = abilityRise;
                 }
 
                 if (hovered)
