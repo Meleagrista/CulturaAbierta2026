@@ -793,7 +793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.size
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.data[0].data
@@ -825,6 +825,10 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: f7a17364acda15f4a9ff173c5c3402cf, type: 2}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.data[7].data
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e9af3aad92538342b8745058a7de4b4, type: 2}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: presetUnits.Array.data[8].data
       value: 
       objectReference: {fileID: 11400000, guid: 5e9af3aad92538342b8745058a7de4b4, type: 2}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
@@ -897,7 +901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.data[7].origin.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.data[7].origin.y
@@ -905,7 +909,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: presetUnits.Array.data[7].rotation
-      value: 2
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: presetUnits.Array.data[8].origin.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699208738814708846, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
+      propertyPath: presetUnits.Array.data[8].rotation
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3373939213016499355, guid: dbdcb9b2f2fcacd46951416829c0340c, type: 3}
       propertyPath: selectedUnit
