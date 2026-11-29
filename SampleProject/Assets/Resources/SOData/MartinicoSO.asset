@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: MartinicoSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Martinico
-  Description: enano
+  Description: Duende avaricioso, que ataca envistiendo con su escudo moneda. Tiene
+    buenas defensas
   MaxHealth: 230
   Defense: 30
   AttackDamage: 15

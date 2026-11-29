@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: BasiliscoSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Basilisco
-  Description: Basilisco del temu
+  Description: "Unidad de largo alcance caracterizada por esconderse en su jarr\xF3n
+    para aguatar m\xE1s"
   MaxHealth: 240
   Defense: 15
   AttackDamage: 25

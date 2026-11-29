@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: TragantiaCommanderSO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
-  Description: "Sab\xEDas que es del pueblo de Jorge?"
+  Description: Comandante del ejercito Andaluz. Come unidades ubicadas en sus esquinas
+    para potenciar su ataque.
   MaxHealth: 400
   Defense: 25
   AttackDamage: 35

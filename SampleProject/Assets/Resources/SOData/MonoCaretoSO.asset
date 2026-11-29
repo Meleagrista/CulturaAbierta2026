@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: MonoCaretoSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Mono Careto
-  Description: El mono este
+  Description: 'Unidad de corto alcance que se dedica a pinchar con el palo a los
+    foraneos. '
   MaxHealth: 245
   Defense: 20
   AttackDamage: 20
