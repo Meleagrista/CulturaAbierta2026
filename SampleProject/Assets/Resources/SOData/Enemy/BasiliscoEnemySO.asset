@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BasiliscoEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Basilisco
-  Role: 1
   Description: Basilisco enemigo
+  Role: 1
   MaxHealth: 140
   Defense: 15
   AttackDamage: 14
@@ -31,3 +31,5 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 0, y: 1}
   - {x: 1, y: 1}
+  attackSounds:
+  - {fileID: 8300000, guid: 3c1080a3299c6b64ab2bf6e20d0e3117, type: 3}

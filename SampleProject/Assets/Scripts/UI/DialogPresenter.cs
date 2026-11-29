@@ -16,6 +16,12 @@ public class DialogPresenter
 
     private const float OffScreenPercent = 110f;
 
+    // A typing tick plays every this many letters (every letter would sound like a machine gun).
+    private const int TypeSoundEvery = 3;
+    // The Mano's typing tick is the same sound as the Tragantía's, but lower (1 = normal pitch).
+    private const float ManoNegraTypePitch = 0.7f;
+
+    private readonly VisualElement m_commander;
     private readonly VisualElement m_slot;
     private readonly VisualElement m_bubble;
     private readonly Label m_label;
@@ -36,6 +42,7 @@ public class DialogPresenter
 
     public DialogPresenter(VisualElement commander, VisualElement bubble, Label label)
     {
+        m_commander = commander;
         // The commander keeps its USS position/scale; only this full-screen wrapper slides.
         m_slot = UIAnim.WrapInFullSlot(commander, "commander-slot");
         m_bubble = bubble;
@@ -136,8 +143,23 @@ public class DialogPresenter
         {
             return;
         }
+        int previous = Mathf.Max(m_shownCharacters, 0);
         m_shownCharacters = count;
         m_label.text = m_text.Substring(0, count);
+
+        // Typing tick each time we pass another group of letters (also if a slow frame typed several).
+        if (count / TypeSoundEvery > previous / TypeSoundEvery && UIAudioManager.Instance != null)
+        {
+            UIAudioManager.Instance.PlaySFX("DialogType", TypePitch());
+        }
+    }
+
+    // Lower voice for the Mano. The screens mark the commander image with the USS class
+    // "tragantia" or "mano-negra" (WinLastMancha has both, and it's the Mano speaking there).
+    private float TypePitch()
+    {
+        bool mano = m_commander != null && m_commander.ClassListContains("mano-negra");
+        return mano ? ManoNegraTypePitch : 1f;
     }
 
     // The label is vertically centred (e.g. middle-center), so while typing the partial text would sit

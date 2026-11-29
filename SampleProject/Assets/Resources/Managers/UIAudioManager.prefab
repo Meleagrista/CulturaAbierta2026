@@ -163,5 +163,13 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 66b6ffade7e7d3e4c99413a81430b77e, type: 3}
   - id: Tributaria
     clip: {fileID: 8300000, guid: 66b6ffade7e7d3e4c99413a81430b77e, type: 3}
+  - id: MenuTitle
+    clip: {fileID: 8300000, guid: 01b71b82132205042be8c607e850a95a, type: 3}
+  - id: MenuSting
+    clip: {fileID: 8300000, guid: 7786cba4711f0684793c4d809be902ce, type: 3}
+  - id: RotateUnit
+    clip: {fileID: 8300000, guid: bd6c8617087b161409b08fabdd9a8708, type: 3}
+  - id: DialogType
+    clip: {fileID: 8300000, guid: 5aa44dc5f9847dd43a32d7e8327b2c0d, type: 3}
   buttonHover: {fileID: 8300000, guid: bb079a609d819dd46a219fcc61965c08, type: 3}
   buttonClick: {fileID: 8300000, guid: 41da7cae98405e346b300eedc8387e68, type: 3}

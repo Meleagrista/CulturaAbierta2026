@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MartinicoEnemyFinalRevengeSO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Martinico
-  Role: 0
   Description: enano
+  Role: 0
   MaxHealth: 213
   Defense: 26
   AttackDamage: 11
@@ -33,3 +33,5 @@ MonoBehaviour:
   - {x: 1, y: 2}
   - {x: 1, y: 3}
   - {x: 0, y: 3}
+  attackSounds:
+  - {fileID: 8300000, guid: e0cd2369c65a7e84681d0dc734e0315d, type: 3}

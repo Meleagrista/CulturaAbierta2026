@@ -54,7 +54,7 @@ public class UnitBunddle : MonoBehaviour
         currentHealth = bundleMaxHealth;
 
 
-        if(data is CommanderDataSO comanderData)
+        if (data is CommanderDataSO comanderData)
         {
             BaseCommanderBehaviour commander = gameObject.AddComponent<BaseCommanderBehaviour>();
             commander.tilesAffected = comanderData.abilityArea;
@@ -94,7 +94,7 @@ public class UnitBunddle : MonoBehaviour
         }
 
         GameObject unit = Instantiate(UnitPrefab, position, rotation, this.transform);
-        Instantiate(spawnEffectPrefab, position, rotation,unit.transform);
+        Instantiate(spawnEffectPrefab, position, rotation, unit.transform);
         UnitBehaviour unitbehaviour = unit.GetComponent<UnitBehaviour>();
         unitList.Add(unitbehaviour);
 
@@ -106,7 +106,7 @@ public class UnitBunddle : MonoBehaviour
     public void Hit(float damage)
     {
         if (currentHealth <= 0) return;
-        
+
         currentHealth -= (damage * 100) / (100 + Defense);
 
         while (unitsLeft > 0)
@@ -123,11 +123,14 @@ public class UnitBunddle : MonoBehaviour
             }
         }
 
-        if(currentHealth <= 0)
+        if (currentHealth <= 0)
         {
+            if (Data is CommanderDataSO && UnitAudioManager.Instance != null)
+                UnitAudioManager.Instance.PlayCommanderDeath();
+
             OnBundleDied?.Invoke(this);
             Invoke("TryDestroy", 1);
-            
+
         }
     }
 
@@ -139,7 +142,7 @@ public class UnitBunddle : MonoBehaviour
     public void Heal(float healing)
     {
         if (currentHealth <= 0) return;
-        
+
         currentHealth = Mathf.Min(currentHealth + healing, bundleMaxHealth);
 
         while (unitsLeft < NumberOfUnits)

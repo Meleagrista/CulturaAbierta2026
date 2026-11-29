@@ -44,7 +44,10 @@ public class UnitBehaviour : MonoBehaviour
     private Vector3 targetPosition;
 
     private UnitBunddle bundle;
-    
+
+    //Unit data, kept for the attack sounds
+    private UnitDataSO data;
+
     //Variables for animations
 
     private Animator animator;
@@ -55,7 +58,7 @@ public class UnitBehaviour : MonoBehaviour
     public GameObject HitEffect;
 
     private const string k_isMoving = "IsWalking";
-    private const string k_isIdle= "IsIdle";
+    private const string k_isIdle = "IsIdle";
     private const string k_isAttacking = "Attack";
 
     private int m_isMovingHash;
@@ -86,6 +89,7 @@ public class UnitBehaviour : MonoBehaviour
     public void Spawn(Vector3 Position, Team UnitTeam, UnitDataSO Data, UnitBunddle Bundle)
     {
         this.bundle = Bundle;
+        data = Data;
 
         Name = Data.Name;
         Description = Data.Description;
@@ -133,6 +137,9 @@ public class UnitBehaviour : MonoBehaviour
             animator.SetBool(m_isMovingHash, false);
             animator.SetBool(m_isIdleHash, false);
             AttackEffect.GetComponent<ParticleSystem>().Play();
+
+            if (UnitAudioManager.Instance != null)
+                UnitAudioManager.Instance.PlayAttack(data);
         }
     }
 
@@ -144,7 +151,7 @@ public class UnitBehaviour : MonoBehaviour
             animator.SetBool(m_isMovingHash, true);
             animator.SetBool(m_isIdleHash, false);
         }
-        else if(NewState == UnitState.Idle)
+        else if (NewState == UnitState.Idle)
         {
             animator.SetBool(m_isIdleHash, true);
             animator.SetBool(m_isMovingHash, false);

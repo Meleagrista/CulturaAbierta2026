@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MonoCaretoEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::UnitDataSO
   Name: Mono Careto
-  Role: 0
   Description: El mono este
+  Role: 0
   MaxHealth: 180
   Defense: 10
   AttackDamage: 11
@@ -33,3 +33,6 @@ MonoBehaviour:
   - {x: 3, y: 0}
   - {x: 3, y: 1}
   - {x: 3, y: -1}
+  attackSounds:
+  - {fileID: 8300000, guid: c4e339cc29f64fb4e817088c5b2c3d06, type: 3}
+  - {fileID: 8300000, guid: f47a408324615c44d961d22c6151fdf2, type: 3}
