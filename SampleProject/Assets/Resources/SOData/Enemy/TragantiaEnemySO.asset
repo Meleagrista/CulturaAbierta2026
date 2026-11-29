@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: TragantiaEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::CommanderDataSO
   Name: Tragantia
-  Role: 2
   Description: "Sab\xEDas que es del pueblo de Jorge?"
+  Role: 2
   MaxHealth: 550
   Defense: 40
   AttackDamage: 45
@@ -31,6 +31,8 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 1, y: 1}
   - {x: 0, y: 1}
+  attackSounds:
+  - {fileID: 8300000, guid: a2a2a70378354c247a542b5eba74794e, type: 3}
   abilityArea:
   - {x: -1, y: -1}
   - {x: 2, y: -1}

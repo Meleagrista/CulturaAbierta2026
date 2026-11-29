@@ -35,4 +35,4 @@ MonoBehaviour:
   - {x: 1, y: 3}
   - {x: 0, y: 3}
   attackSounds:
-  - {fileID: 8300000, guid: e0cd2369c65a7e84681d0dc734e0315d, type: 3}
+  - {fileID: 8300000, guid: 709e61699cae51f46b1f5e47ac1b334d, type: 3}

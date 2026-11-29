@@ -145,7 +145,7 @@ MonoBehaviour:
   manoNegraHeal: {fileID: 8300000, guid: e7aaa6852467117429da24add2fcf9fd, type: 3}
   tragantiaSteal: {fileID: 8300000, guid: 66b6ffade7e7d3e4c99413a81430b77e, type: 3}
   commanderDeath: {fileID: 0}
-  maxAttackVoices: 6
+  maxAttackVoices: 8
   attackVolume: 0.5
   pitchRange: {x: 0.9, y: 1.1}
   sameClipCooldown: 0.08
