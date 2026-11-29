@@ -33,6 +33,18 @@
     "m_CategoryData": [
         {
             "m_Id": "08af8588cd09467c87cd9cb18e1f80a7"
+        },
+        {
+            "m_Id": "b07aa5ae1b2948519c0250481d16c1f4"
+        },
+        {
+            "m_Id": "7300162ef72e487494f809a4270739cd"
+        },
+        {
+            "m_Id": "662c6d6871d04dd58dfbac7ada423c74"
+        },
+        {
+            "m_Id": "3666e7154bcb4c7e9769b5598988f9aa"
         }
     ],
     "m_Nodes": [
@@ -973,32 +985,7 @@
     "m_Type": "UnityEditor.ShaderGraph.CategoryData",
     "m_ObjectId": "08af8588cd09467c87cd9cb18e1f80a7",
     "m_Name": "",
-    "m_ChildObjectList": [
-        {
-            "m_Id": "f1671efbf78746cfa350c6e2dd9f1735"
-        },
-        {
-            "m_Id": "82becdf0929d4dffa8303a7476fff636"
-        },
-        {
-            "m_Id": "f6e2aeb45d08471290aeefe0de981793"
-        },
-        {
-            "m_Id": "c08e0408aa84410891a6a7e2867acdb6"
-        },
-        {
-            "m_Id": "404316e150fb4120a39540a03ac8db63"
-        },
-        {
-            "m_Id": "59d1c05cc336484c94f026bb124dd832"
-        },
-        {
-            "m_Id": "a201f0aae86c44a69c5bf1c9c25b32d7"
-        },
-        {
-            "m_Id": "b6bd8049229746bc98e55945ed6b40bf"
-        }
-    ]
+    "m_ChildObjectList": []
 }
 
 {
@@ -1880,6 +1867,21 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "3666e7154bcb4c7e9769b5598988f9aa",
+    "m_Name": "RimLight",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "c08e0408aa84410891a6a7e2867acdb6"
+        },
+        {
+            "m_Id": "f6e2aeb45d08471290aeefe0de981793"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.BlockNode",
     "m_ObjectId": "371f3b738370433b93b73f4d4c84e434",
     "m_Group": {
@@ -2446,6 +2448,21 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "662c6d6871d04dd58dfbac7ada423c74",
+    "m_Name": "Tint",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "f1671efbf78746cfa350c6e2dd9f1735"
+        },
+        {
+            "m_Id": "82becdf0929d4dffa8303a7476fff636"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "67dd93efe907435d9dbb77145e3c2b73",
     "m_Id": 2,
@@ -2635,6 +2652,21 @@
         "m_SerializableColors": []
     },
     "m_OutputChannel": 0
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "7300162ef72e487494f809a4270739cd",
+    "m_Name": "Alpha",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "a201f0aae86c44a69c5bf1c9c25b32d7"
+        },
+        {
+            "m_Id": "b6bd8049229746bc98e55945ed6b40bf"
+        }
+    ]
 }
 
 {
@@ -3416,6 +3448,21 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "b07aa5ae1b2948519c0250481d16c1f4",
+    "m_Name": "Base Color",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "404316e150fb4120a39540a03ac8db63"
+        },
+        {
+            "m_Id": "59d1c05cc336484c94f026bb124dd832"
+        }
+    ]
 }
 
 {
